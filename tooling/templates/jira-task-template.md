@@ -6,6 +6,7 @@
 **Epic / Parent:** `<EPIC-KEY>`
 **Components:** `<bounded context / module>`
 **Labels:** `domain:<context>` (optional)
+**Story Points (Fibonacci):** `1 | 2 | 3 | 5 | 8` — 8 is the hard ceiling, only with recorded justification and approval; 13+ must be split
 
 ---
 

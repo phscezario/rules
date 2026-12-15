@@ -31,6 +31,8 @@ private/           Personal overrides (gitignored)
 
 Example: `[Payments] - Prevent duplicate payment capture on retry`
 
+Estimation: Fibonacci scale `1, 2, 3, 5, 8` — tasks with **8+ points must be split**; 8 is only accepted as a justified, approved exception, and `13+` is never accepted.
+
 Commits: Conventional Commits with a `Refs: <JIRA-KEY>` trailer.
 Branches: `feature/<JIRA-KEY>-<short-kebab-title>`.
 

@@ -5,6 +5,7 @@
 **Issue Type:** Bug
 **Components:** `<bounded context / module>`
 **Severity / Priority:** `<Highest | High | Medium | Low>`
+**Story Points (Fibonacci):** `1 | 2 | 3 | 5 | 8` — 8 is the hard ceiling, only with recorded justification and approval; 13+ must be split (unknown cause → Spike first)
 
 ---
 
