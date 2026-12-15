@@ -2,38 +2,202 @@
 
 My personal engineering playbook: principles, workflows, coding standards, linters, AI agent rules, and project bootstrap tooling. Any project, any stack, any AI.
 
-> Playbook version: **1.0.0** · Status: in progress
+> Playbook version: **1.0.0** · License: MIT
+
+## Philosophy
+
+- **Universal + Hybrid.** Quality, security, and consistency rules are **MUST** for every project. Architecture and framework choices are **SHOULD** and must be justified by a real problem.
+- **Rules are executable.** Formatting and correctness are enforced by ESLint Stylistic, Prettier (non-JS), Stylelint, commitlint, .NET analyzers, and CI — not by memory.
+- **Hybrid public repository.** The playbook is public; the `private/` folder and `standards.private/` in projects are gitignored for local/personal overrides.
+- **AI-agnostic.** One set of rules, thin adapter files for Codex/AGENTS.md, Claude Code, Gemini, GitHub Copilot, and Cursor.
 
 ## Repository layout
 
 ```text
-governance/        Principles, workflows, task management, architecture, quality
-frontend/          JavaScript, TypeScript, frameworks, shared formatting configs
-backend/           .NET/C#, Node standards and configs
-infrastructure/    YAML, Docker, Kubernetes, Terraform, shell, CI/CD configs
-ai/                AI engineering rules and tool adapters
-tooling/           Linter packages, templates, git hooks, gitignore, bootstrap scripts
+governance/        Principles, workflows, task management (Jira/DDD/Fibonacci), architecture, quality
+frontend/          JavaScript, TypeScript, React, Angular, Vue, shared tooling rules
+backend/           .NET/C# and Node standards
+infrastructure/    YAML, Docker, Kubernetes, Terraform, shell, CI/CD standards + linter configs
+ai/                AI engineering rules (core), domain rules, and tool adapters
+tooling/
+  packages/        npm-compatible config packages (@phscezario/*)
+  dotnet/          NuGet package Phscezario.Engineering (globalconfig, props, Roslyn analyzer PHSE0001)
+  templates/       Task, bug, feature spec, ADR, and PR templates
+  gitignore/       Composable .gitignore fragments
+  hooks/           lefthook.yml (pre-commit, commit-msg, pre-push)
+  scripts/         init-project.ps1 and init-project.sh (import standards into a project)
 private/           Personal overrides (gitignored)
 ```
 
-## Available now
+## Quick start — import into a project
 
-- **Jira Task Standard** — `governance/task-management/jira-task-standard.md`
-- **Jira Task Template (DDD)** — `tooling/templates/jira-task-template.md`
-- **Jira Bug Template** — `tooling/templates/jira-bug-template.md`
-- **Filled example** — `governance/task-management/jira-task-example.md`
+Run the bootstrap script from the playbook root:
 
-## Summary format
-
-```text
-[<ProjectName>] - <Imperative, specific title>
+```powershell
+.\tooling\scripts\init-project.ps1 -Path ..\my-app -Name MyApp `
+  -Stacks dotnet,angular,gh-actions -Ai codex,claude,copilot -TaskTool jira -JiraKey APP
 ```
 
-Example: `[Payments] - Prevent duplicate payment capture on retry`
+```bash
+./tooling/scripts/init-project.sh --path ../my-app --name MyApp \
+  --stacks dotnet,angular,gh-actions --ai codex,claude,copilot --task-tool jira --jira-key APP
+```
 
-Estimation: Fibonacci scale `1, 2, 3, 5, 8` — tasks with **8+ points must be split**; 8 is only accepted as a justified, approved exception, and `13+` is never accepted.
+| Option (PowerShell / bash) | Values |
+|---|---|
+| `-Path` / `--path` | Target project directory (required) |
+| `-Name` / `--name` | Project name (default: folder name) |
+| `-Stacks` / `--stacks` | `dotnet,node,javascript,typescript,react,angular,vue,docker,kubernetes,terraform,gh-actions` |
+| `-Ai` / `--ai` | `codex,claude,copilot,cursor,gemini` (default `codex`) |
+| `-TaskTool` / `--task-tool` | `jira,github,linear,azure` (default `jira`) |
+| `-JiraKey` / `--jira-key` | Jira project key, e.g. `APP` |
+| `-DryRun` / `--dry-run` | Show files without writing |
+| `-Force` / `--force` | Overwrite generated files |
 
-Commits: Conventional Commits with a `Refs: <JIRA-KEY>` trailer.
-Branches: `feature/<JIRA-KEY>-<short-kebab-title>`.
+What it generates (self-contained snapshot — imported projects do not depend on the playbook at runtime):
 
-More sections (principles, git flow, JS/TS/C# rules and linters, AI instructions, init scripts) are being added incrementally.
+- `docs/standards/` — copy of `governance/`, `ai/`, `tooling/templates/`, plus the stack standards selected.
+- `AGENTS.md` (+ `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc` as selected).
+- `.standards.json` — playbook version, stacks, adapters, task tool.
+- `eslint.config.js`, `.prettierignore`, `prettier.config.cjs`, `stylelint.config.mjs`, `commitlint.config.cjs` for JS/TS projects.
+- `.editorconfig`, `Directory.Build.props`, `Directory.Packages.props` for .NET projects.
+- `.yamllint`, `.shellcheckrc`, `.hadolint.yaml`, `.tflint.hcl`, `.github/actionlint.yaml`, `.markdownlint-cli2.yaml` as applicable.
+- `.gitignore` with a managed block (`# >>> personal-engineering-standards >>>`) composed from OS/IDE basics, secrets, and stack fragments. Standards/configs/docs are versioned in the project; `standards.private/` stays ignored.
+
+## npm packages
+
+Workspace packages under `tooling/packages/`, publishable to npm and compatible with npm/pnpm/yarn/bun:
+
+| Package | Purpose |
+|---|---|
+| `@phscezario/eslint-config` | ESLint 9 flat config: `base`, `browser`, `node`, `typescript`, `react`, `vue`, `angular`; custom `phscezario/string-quotes` rule |
+| `@phscezario/prettier-config` | Prettier for HTML, CSS, JSON, Markdown, YAML only (never JS/TS) |
+| `@phscezario/stylelint-config` | Stylelint baseline for CSS/SCSS |
+| `@phscezario/commitlint-config` | Conventional Commits rules (headers, types, scopes, line lengths) |
+
+## NuGet package
+
+`Phscezario.Engineering` (`tooling/dotnet/`):
+
+- `buildTransitive/Phscezario.Engineering.props` enables `EnforceCodeStyleInBuild`, `AnalysisLevel latest-recommended`, and registers a global analyzer config.
+- `content/engineering.globalconfig` sets `IDE0011` (mandatory braces) and `IDE0055` (formatting) to errors and nullable warnings to errors.
+- Roslyn analyzer `PHSE0001`: expression-bodied members/lambdas (`=>`) must place the expression on the line after the arrow, with a code fix. Switch expression arms and block bodies are not affected.
+
+```bash
+dotnet add package Phscezario.Engineering
+```
+
+See `tooling/dotnet/README.md` for build, test, and publish commands.
+
+## Standards index
+
+### Governance
+
+- Principles: `governance/principles/engineering-principles.md`, `clean-code.md`, `solid.md`, `security.md`, `performance.md`, `documentation.md`
+- Workflows: `governance/workflows/git-flow.md`, `branching-strategy.md`, `commit-conventions.md`, `pull-requests.md`, `code-review.md`, `release-management.md`
+- Task management: `governance/task-management/jira-task-standard.md`, `jira-task-example.md`
+- Architecture: `governance/architecture/architecture-principles.md`, `domain-driven-design.md`, `adr-process.md`
+- Quality: `governance/quality/quality-gates.md`, `testing-strategy.md`, `security-checklist.md`
+
+### Frontend
+
+- `frontend/javascript/javascript-standard.md`
+- `frontend/typescript/typescript-standard.md`
+- `frontend/react/react-standard.md`, `frontend/angular/angular-standard.md`, `frontend/vue/vue-standard.md`
+- `frontend/shared/formatting-and-tooling.md`
+
+### Backend
+
+- `backend/dotnet/dotnet-standard.md`
+- `backend/node/node-standard.md`
+
+### Infrastructure
+
+- `infrastructure/yaml/yaml-standard.md`
+- `infrastructure/docker/docker-standard.md`
+- `infrastructure/kubernetes/kubernetes-standard.md`
+- `infrastructure/terraform/terraform-standard.md`
+- `infrastructure/shell/shell-standard.md`
+- `infrastructure/ci-cd/ci-cd-standard.md`
+
+Config files live next to each standard (`.yamllint`, `hadolint.yaml`, `.tflint.hcl`, `.shellcheckrc`, `actionlint.yaml`).
+
+### AI
+
+- Entry points: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc`
+- Core rules: `ai/core/` — principles, coding agent rules, code generation, code review, task execution, context management
+- Domain rules: `ai/domains/` — frontend, backend, infrastructure
+- Adapters: `ai/adapters/` — codex, claude, gemini, copilot, cursor
+
+## Core formatting rules
+
+### JavaScript / TypeScript (ESLint Stylistic; Prettier does not touch JS/TS)
+
+- 2-space indentation, LF, semicolons always.
+- Single quotes; backticks for strings containing apostrophes or interpolation; double quotes only in JSX/HTML attributes and JSON.
+- Braces mandatory for every control flow and every arrow function body (`arrow-body-style: always`).
+- Stroustrup: `if (condition) {` on the same line, `}` on its own line, `else` / `else if` / `catch` / `finally` on a new line — never `} else {`.
+- Spaces inside single-line `{ }`; no spaces inside `[ ]` or `( )`; trailing commas in multiline lists.
+- Prettier is allowed only for HTML, CSS, JSON, Markdown, and YAML (`.prettierignore` excludes JS/TS).
+
+### C# / .NET
+
+- 4-space indentation; Allman braces; braces mandatory for `if`/`else`/loops (`IDE0011` error).
+- Functions use blocks, except expression-bodied (`=>`) single expressions with the expression on the line after `=>` (`PHSE0001`).
+- Double-quoted strings.
+- Nullable reference types enabled; warnings as errors.
+
+### Infrastructure
+
+- 2-space indentation for YAML, JSON, CI, shell, and project config files unless the tool requires otherwise.
+
+## Task, branch, and commit conventions
+
+- Jira summary: `[<ProjectName>] - <Imperative, specific title>`.
+- Jira description: DDD fields (Context/Bounded Context, Problem, Objective, Ubiquitous Language, Aggregates/Entities/VOs, Business Rules, Acceptance Criteria, Technical Considerations, Out of Scope, Dependencies & Risks, Definition of Done).
+- Estimation: Fibonacci `1, 2, 3, 5, 8, 13, 21`; **8+ points must be split**. 8 is a hard ceiling allowed only as an approved, justified exception; `13+` is never accepted. Spikes are timeboxed and unestimated.
+- Branch: `<type>/<KEY>-<short-kebab-title>` (e.g. `feature/PAY-123-refresh-token-rotation`).
+- Commit: Conventional Commits with a `Refs: <KEY>` trailer (commitlint enforced).
+- PR title: `[<KEY>] <type>(<scope>): <summary>`; PR template in `.github/pull_request_template.md`.
+
+## Git hooks
+
+Copy `tooling/hooks/lefthook.yml` to the project root, then:
+
+```bash
+npm install --save-dev lefthook lefthook install
+```
+
+- `pre-commit`: ESLint `--fix` on staged JS/TS, Prettier `--write` on HTML/CSS/JSON/MD/YAML, `dotnet format --verify-no-changes` on staged C#.
+- `commit-msg`: commitlint.
+- `pre-push`: project quality command (`npm run quality`; adjust for .NET-only projects).
+
+## Validate this repository
+
+```bash
+npm install
+npm test
+npm run lint:md
+dotnet test tooling/dotnet/Phscezario.Engineering.Analyzers.Tests/Phscezario.Engineering.Analyzers.Tests.csproj
+dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts
+```
+
+CI (`.github/workflows/ci.yml`) runs the same Node and .NET checks plus `yamllint` and `actionlint`.
+
+## Publishing packages (when ready)
+
+```bash
+# npm packages (from repo root after login: npm login)
+npm publish --workspace @phscezario/eslint-config --access public
+npm publish --workspace @phscezario/prettier-config --access public
+npm publish --workspace @phscezario/stylelint-config --access public
+npm publish --workspace @phscezario/commitlint-config --access public
+
+# NuGet package
+dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts
+dotnet nuget push artifacts/Phscezario.Engineering.1.0.0.nupkg --source https://api.nuget.org/v3/index.json --api-key <NUGET_API_KEY>
+```
+
+## License
+
+MIT — see `LICENSE`.
