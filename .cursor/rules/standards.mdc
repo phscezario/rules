@@ -1,0 +1,13 @@
+---
+description: Personal Engineering Standards — mandatory rules for all code changes
+globs: ["**/*"]
+alwaysApply: true
+---
+
+Follow `AGENTS.md` and the standards in `docs/standards/` (or the playbook folders in this repository).
+
+- JS/TS: 2 spaces, semicolons always, single quotes, backticks for strings containing apostrophes, braces mandatory (including arrow functions), `else` on a new line — never `} else {`.
+- C#: 4 spaces, Allman braces, braces mandatory for control flow, expression-bodied members/lambdas with the expression on the line after `=>`.
+- Respect the task acceptance criteria; never invent business rules.
+- Write tests, run the quality gate, and report the commands actually executed.
+- Commits follow Conventional Commits with `Refs: <TASK-KEY>`.

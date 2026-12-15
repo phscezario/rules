@@ -1,0 +1,53 @@
+# Engineering Instructions
+
+This project follows the **Personal Engineering Standards** playbook (v1.0.0).
+
+## Mandatory principles
+
+1. Follow the defined coding standards; never invent a different style.
+2. Respect the project architecture and existing patterns.
+3. Follow Git, branch, commit, and PR conventions.
+4. Write automated tests for new functionality and bug fixes.
+5. Never introduce unnecessary complexity.
+6. Never assume business requirements — ask when the task is ambiguous.
+7. Run linters, formatters, and tests before declaring work done.
+
+> AI is an engineering tool, not an authority over the project's architecture. Generated code must respect the rules, justify decisions, and validate results.
+
+## Read before implementing
+
+1. This file and the domain rules in `ai/domains/`.
+2. The technical standards for the stack in `docs/standards/`.
+3. The task description (Jira/GitHub issue) and its acceptance criteria.
+4. Existing implementations and tests in the affected area.
+5. `standards.private/` (if present) for local/personal overrides.
+
+## After implementing
+
+1. Run the project quality gate (lint, format check, tests, build).
+2. Verify every acceptance criterion, including failure and edge cases.
+3. Review security implications (input validation, authz, secrets, injection).
+4. Review the diff for scope creep and unnecessary changes.
+5. Update documentation/ADR when behavior or architecture changes.
+6. Reference the task key in commits (`Refs: <KEY>`).
+
+## Core formatting rules (always enforced by tooling)
+
+- **JavaScript / TypeScript:** 2-space indent; semicolons always; single quotes; backticks for strings with apostrophes or interpolation; double quotes only in JSX/HTML attributes and JSON; braces mandatory for all control flow and arrow functions; `else` / `else if` on a new line (Stroustrup); never `} else {`.
+- **C# / .NET:** 4-space indent; Allman braces; braces mandatory for `if`/`else`/loops; functions use blocks; expression-bodied members/lambdas (`=>`) are allowed only with the expression on the line after `=>` (analyzer `PHSE0001`); strings use double quotes.
+- **Infrastructure/YAML/JSON/CI/shell:** 2-space indent unless the tool requires otherwise.
+
+## Reference index
+
+| Topic | Where to look |
+|---|---|
+| AI rules and workflows | `ai/core/` |
+| Domain rules for AI | `ai/domains/` |
+| Principles, Git flow, tasks, architecture, quality | `governance/` |
+| JS/TS/framework standards | `frontend/` |
+| .NET/Node standards | `backend/` |
+| YAML/Docker/K8s/Terraform/CI standards | `infrastructure/` |
+| Jira task standard | `governance/task-management/jira-task-standard.md` |
+| Templates | `tooling/templates/` |
+
+When standards and an instruction conflict, raise the conflict instead of silently choosing one.

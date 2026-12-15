@@ -1,0 +1,39 @@
+# Task Execution Workflow
+
+Default workflow for any coding agent working on a task.
+
+## 1. Understand
+
+- Read the task (Jira/GitHub issue) and the playbook rules for the affected domain.
+- Confirm the task key, summary, acceptance criteria, and out-of-scope items.
+- Locate the code and tests involved; inspect existing patterns.
+
+## 2. Plan
+
+- State the approach briefly, including files to change and tests to add.
+- Identify risks, migrations, contracts, and dependencies.
+- If the task is estimated at 8+ points or clearly too large, say so and propose a split instead of starting.
+
+## 3. Implement
+
+- Create a branch following `<type>/<KEY>-<short-title>` when working with git.
+- Make small, focused commits following Conventional Commits with `Refs: <KEY>`.
+- Follow the domain rules and code generation guidance.
+- Add/update tests alongside the code.
+
+## 4. Validate
+
+- Run formatting check, linters, build, and tests for the affected projects.
+- Re-read each acceptance criterion and map it to code/tests.
+- Review the diff for scope creep and unintended changes.
+
+## 5. Report
+
+Report back with:
+
+- what changed and why;
+- commands executed and their real results;
+- acceptance criteria status;
+- follow-ups, risks, or open questions.
+
+Never mark work done with failing checks or unverified criteria.

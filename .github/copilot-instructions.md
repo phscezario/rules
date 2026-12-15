@@ -1,0 +1,19 @@
+# GitHub Copilot Instructions
+
+This project follows the Personal Engineering Standards playbook.
+
+Read `AGENTS.md` first, then the relevant standards:
+
+- Task standard: `governance/task-management/jira-task-standard.md` (or `docs/standards/governance/...` in projects).
+- JavaScript/TypeScript: `frontend/javascript/` and `frontend/typescript/`.
+- C#/.NET: `backend/dotnet/`.
+- Infrastructure: `infrastructure/`.
+- AI rules: `ai/core/`.
+
+Mandatory rules for generated code:
+
+- JS/TS: 2 spaces, semicolons always, single quotes (backticks for apostrophes/interpolation), braces everywhere, `else` on a new line, never `} else {`.
+- C#: 4 spaces, Allman braces, braces mandatory for `if`/`else`/loops, arrow bodies (`=>`) on the next line, double-quoted strings.
+- Add or update tests for every behavior change.
+- Follow Conventional Commits with a `Refs: <TASK-KEY>` trailer.
+- Run the project quality gate before finishing; do not claim checks that were not run.

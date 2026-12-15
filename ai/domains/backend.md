@@ -1,0 +1,38 @@
+# AI Domain Rules — Backend
+
+Applies to .NET/C# and Node backends.
+
+## Must
+
+- Follow `backend/dotnet/` or `backend/node/` standards.
+- Validate all external input at the boundary; do not trust clients.
+- Enforce authorization on every endpoint/handler (authentication is not authorization).
+- Keep domain logic out of controllers and infrastructure; use explicit boundaries.
+- Async all the way: no `.Result`, `.Wait()`, or sync-over-async.
+- Use structured logging with correlation/trace IDs; never log secrets or personal data.
+- Use parameterized queries / ORM parameter binding; never concatenate SQL.
+- Return consistent error contracts (problem details) without leaking stack traces.
+- Include migrations and rollback considerations for schema changes.
+- Add unit tests for domain rules and integration tests for persistence/APIs.
+
+## C# essentials
+
+- 4 spaces, Allman braces, braces mandatory; expression body (`=>`) with expression on the next line.
+- Nullable reference types enabled; warnings as errors.
+- DTOs at the API boundary; do not expose EF entities.
+- `CancellationToken` on async operations that support cancellation.
+
+## Must not
+
+- Hardcode secrets, connection strings, or API keys.
+- Catch and swallow exceptions; catch only what you can handle.
+- Add repositories/UoW abstractions that only forward to EF without a real need.
+- Modify production data without an explicit migration/runbook.
+
+## Quality commands (typical)
+
+```bash
+dotnet format --verify-no-changes
+dotnet build
+dotnet test
+```
