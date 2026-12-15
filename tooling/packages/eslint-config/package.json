@@ -1,0 +1,63 @@
+{
+  "name": "@phscezario/eslint-config",
+  "version": "1.0.0",
+  "description": "Personal ESLint flat config: braces always, Stroustrup else, mandatory semicolons, single quotes (backticks for apostrophes), 2-space indentation and TypeScript strictness.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./base": "./src/base.js",
+    "./typescript": "./src/typescript.js",
+    "./react": "./src/react.js",
+    "./vue": "./src/vue.js",
+    "./angular": "./src/angular.js",
+    "./node": "./src/node.js",
+    "./browser": "./src/browser.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "flat-config",
+    "typescript",
+    "react",
+    "vue",
+    "angular"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.0.0",
+    "typescript": ">=5.0.0 <6.1.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@eslint/js": "^9.39.5",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "angular-eslint": "^22.8.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.76.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "typescript": "~5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

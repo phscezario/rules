@@ -1,0 +1,21 @@
+{
+  "name": "@phscezario/prettier-config",
+  "version": "1.0.0",
+  "description": "Personal Prettier config for HTML, CSS, JSON, Markdown and YAML (not for JS/TS: ESLint Stylistic handles those).",
+  "license": "MIT",
+  "main": "index.json",
+  "files": [
+    "index.json",
+    "README.md"
+  ],
+  "keywords": [
+    "prettier",
+    "prettierconfig"
+  ],
+  "peerDependencies": {
+    "prettier": ">=3.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

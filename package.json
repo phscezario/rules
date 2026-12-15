@@ -1,0 +1,23 @@
+{
+  "name": "personal-engineering-standards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal engineering playbook: standards, linters, AI rules and project bootstrap tooling.",
+  "license": "MIT",
+  "workspaces": [
+    "tooling/packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "test:eslint": "npm run test --workspace @phscezario/eslint-config",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "quality": "npm test && npm run lint:md"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.17.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
+}

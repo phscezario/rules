@@ -1,0 +1,24 @@
+{
+  "name": "@phscezario/commitlint-config",
+  "version": "1.0.0",
+  "description": "Personal commitlint config based on Conventional Commits.",
+  "license": "MIT",
+  "main": "index.cjs",
+  "files": [
+    "index.cjs",
+    "README.md"
+  ],
+  "keywords": [
+    "commitlint",
+    "conventional-commits"
+  ],
+  "dependencies": {
+    "@commitlint/config-conventional": "^21.3.0"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": ">=19.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
