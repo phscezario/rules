@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- Run code style analyzers and enforce severity from .editorconfig / globalconfig -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)..\content\engineering.globalconfig" Link="engineering.globalconfig" />
+  </ItemGroup>
+</Project>

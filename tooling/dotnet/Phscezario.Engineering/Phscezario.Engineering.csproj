@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>Phscezario.Engineering</PackageId>
+    <Description>Personal .NET engineering standards: global analyzer config, buildTransitive props and Roslyn analyzer enforcing expression-body line breaks.</Description>
+    <PackageTags>analyzers;editorconfig;standards;formatting</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <TargetsForTfmSpecificBuildOutput></TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Phscezario.Engineering.Analyzers\Phscezario.Engineering.Analyzers.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Phscezario.Engineering.Analyzers.CodeFixes\Phscezario.Engineering.Analyzers.CodeFixes.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="buildTransitive\Phscezario.Engineering.props" Pack="true" PackagePath="buildTransitive" />
+    <None Include="content\engineering.globalconfig" Pack="true" PackagePath="content" />
+    <None Include="..\Phscezario.Engineering.Analyzers\bin\$(Configuration)\netstandard2.0\Phscezario.Engineering.Analyzers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Phscezario.Engineering.Analyzers.CodeFixes\bin\$(Configuration)\netstandard2.0\Phscezario.Engineering.Analyzers.CodeFixes.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+
+</Project>

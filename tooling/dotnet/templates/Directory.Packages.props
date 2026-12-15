@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Centralize package versions here, e.g.:
+    <PackageVersion Include="Phscezario.Engineering" Version="1.0.0" />
+    -->
+  </ItemGroup>
+</Project>
