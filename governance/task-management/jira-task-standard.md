@@ -177,11 +177,13 @@ Backlog → Ready (Refined) → In Progress → In Review → Done
 - **Branch**: `<type>/<JIRA-KEY>-<short-kebab-title>` — types: `feature`, `fix`, `hotfix`, `release`, `chore`, `spike`, `docs`.
   - Example: `feature/PAY-123-refresh-token-rotation`
 - **Commit**: Conventional Commits header, with the Jira key in a trailer:
+
   ```text
   feat(auth): rotate refresh token on every use
 
   Refs: PAY-123
   ```
+
 - **PR title**: `[<JIRA-KEY>] <type>(<scope>): <summary>` (link the Jira issue in the PR description).
 - **Done rule**: Jira moves to Done only after the PR is merged, the quality gate is green, and ACs are verified.
 
