@@ -1,0 +1,4 @@
+# Copy to .github/actionlint.yaml
+# Configure self-hosted runner labels here if the project uses them.
+self-hosted-runner:
+  labels: []

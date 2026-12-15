@@ -1,0 +1,3 @@
+# Copy to the project root as .hadolint.yaml
+failure-threshold: warning
+ignored: []
