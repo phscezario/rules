@@ -1,0 +1,23 @@
+# Personal engineering standards (local/private layer)
+standards.private/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.suo
+*.user
+
+# Temporary
+*.tmp
+*.temp
+*.swp
+*~
+*.log

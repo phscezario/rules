@@ -10,43 +10,43 @@
 
 ---
 
-### Context / Bounded Context
+## Context / Bounded Context
 
 Where the change lives (bounded context, module, capability) and the current behavior.
 
-### Problem
+## Problem
 
 The pain, gap, or need and why it matters now. Include evidence when available (metrics, incident, ticket).
 
-### Objective
+## Objective
 
 Expected outcome in 1–3 sentences. Outcome, not solution steps.
 
-### Ubiquitous Language
+## Ubiquitous Language
 
 | Term | Meaning |
 |---|---|
 | `<Term>` | `<Definition used by the business and in code>` |
 
-### Aggregates, Entities & Value Objects
+## Aggregates, Entities & Value Objects
 
 - **Aggregate:** `<name>` — `<consistency boundary / responsibility>`
 - **Entities:** `<names>`
 - **Value Objects:** `<names>` (e.g., `Money`, `Email`, `OrderId`)
 - **Domain Events:** `<name, payload summary>` (or `N/A`)
 
-### Business Rules
+## Business Rules
 
 - **BR1:** `<rule or invariant that must always hold>`
 - **BR2:** `<rule>`
 
-### Acceptance Criteria
+## Acceptance Criteria
 
 - [ ] **AC1** — Given `<context>`, when `<action>`, then `<observable outcome>`.
 - [ ] **AC2** — Given `<invalid/failure scenario>`, when `<action>`, then `<expected error behavior>`.
 - [ ] **AC3** — `<edge case or boundary condition>`.
 
-### Technical Considerations
+## Technical Considerations
 
 - **Contracts / APIs:** `<endpoints, DTOs, versioning>`
 - **Events / Messaging:** `<produced/consumed events, idempotency>`
@@ -56,16 +56,16 @@ Expected outcome in 1–3 sentences. Outcome, not solution steps.
 - **Performance:** `<expected volume, limits>`
 - **Compatibility:** `<breaking changes, consumers impacted>`
 
-### Out of Scope
+## Out of Scope
 
 - `<what must not be done in this task>`
 
-### Dependencies & Risks
+## Dependencies & Risks
 
 - **Dependencies:** `<tasks, teams, external systems>`
 - **Risks:** `<risk>` → `<mitigation>`
 
-### Definition of Done
+## Definition of Done
 
 - [ ] Implementation complete and merged into the target branch
 - [ ] All Acceptance Criteria verified

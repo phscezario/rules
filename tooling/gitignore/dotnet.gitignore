@@ -1,0 +1,11 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.nupkg
+*.snupkg
+artifacts/
+project.lock.json
+*.user
+*.suo
+.vs/

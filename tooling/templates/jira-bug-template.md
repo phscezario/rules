@@ -9,11 +9,11 @@
 
 ---
 
-### Context / Bounded Context
+## Context / Bounded Context
 
 Where the defect occurs (bounded context, module, capability) and when it started, if known.
 
-### Problem
+## Problem
 
 - **Steps to reproduce:**
   1. `<step>`
@@ -23,48 +23,48 @@ Where the defect occurs (bounded context, module, capability) and when it starte
 - **Environment / version:** `<app version, environment, browser/device>`
 - **Evidence:** `<logs, screenshots, correlation IDs>`
 
-### Objective
+## Objective
 
 The correct behavior restored, with a regression test proving it.
 
-### Ubiquitous Language
+## Ubiquitous Language
 
 | Term | Meaning |
 |---|---|
 | `<Term>` | `<Definition, if relevant to the bug>` |
 
-### Aggregates, Entities & Value Objects
+## Aggregates, Entities & Value Objects
 
 - **Aggregate:** `<name>`
 - **Entities / Value Objects involved:** `<names>`
 
-### Business Rules
+## Business Rules
 
 - **BR1:** `<invariant or rule that was violated>`
 
-### Acceptance Criteria
+## Acceptance Criteria
 
 - [ ] **AC1** — Given `<preconditions>`, when `<reproduction steps>`, then `<correct behavior>`.
 - [ ] **AC2** — A failing automated test reproduces the defect before the fix.
 - [ ] **AC3** — Existing related behavior remains unchanged.
 
-### Technical Considerations
+## Technical Considerations
 
 - **Root cause (if known):** `<analysis>`
 - **Fix approach:** `<summary>`
 - **Data repair needed:** `<yes/no — details>`
 - **Observability:** `<log/metric/alert to add so this is detectable>`
 
-### Out of Scope
+## Out of Scope
 
 - `<related improvements not required to fix this defect>`
 
-### Dependencies & Risks
+## Dependencies & Risks
 
 - **Dependencies:** `<...>`
 - **Risks:** `<risk>` → `<mitigation>`
 
-### Definition of Done
+## Definition of Done
 
 - [ ] Root cause identified and documented in the issue
 - [ ] Fix merged into the target branch
