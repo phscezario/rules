@@ -49,5 +49,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install yamllint==1.35.1
-      - run: yamllint -c infrastructure/yaml/.yamllint .github tooling/hooks infrastructure
+      - run: yamllint -c standards/infrastructure/yaml/.yamllint .github tooling/hooks standards/infrastructure
       - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7

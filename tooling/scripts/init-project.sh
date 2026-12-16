@@ -237,8 +237,8 @@ echo "Project: ${name} | Stacks: ${stacks_label} | AI: ${ai_label}"
 # 1. Documentation snapshot
 echo ""
 echo "Documentation snapshot:"
-copy_dir "governance" "docs/standards/governance"
-copy_dir "ai" "docs/standards/ai"
+copy_dir "standards/governance" "docs/standards/governance"
+copy_dir "standards/ai" "docs/standards/ai"
 copy_dir "tooling/templates" "docs/standards/templates"
 
 doc_dirs=()
@@ -294,7 +294,7 @@ if has_stack gh-actions; then
 fi
 
 for dir in ${doc_dirs[@]+"${doc_dirs[@]}"}; do
-  copy_dir "${dir}" "docs/standards/${dir}"
+  copy_dir "standards/${dir}" "docs/standards/${dir}"
 done
 
 # 2. JavaScript / TypeScript configs
@@ -382,18 +382,18 @@ fi
 if [[ ${has_infra} -eq 1 ]]; then
   echo ""
   echo "Infrastructure configs:"
-  copy_file "infrastructure/yaml/.yamllint" ".yamllint"
-  copy_file "infrastructure/shell/.shellcheckrc" ".shellcheckrc"
+  copy_file "standards/infrastructure/yaml/.yamllint" ".yamllint"
+  copy_file "standards/infrastructure/shell/.shellcheckrc" ".shellcheckrc"
 fi
 
 if has_stack docker; then
-  copy_file "infrastructure/docker/hadolint.yaml" ".hadolint.yaml"
+  copy_file "standards/infrastructure/docker/hadolint.yaml" ".hadolint.yaml"
 fi
 if has_stack terraform; then
-  copy_file "infrastructure/terraform/.tflint.hcl" ".tflint.hcl"
+  copy_file "standards/infrastructure/terraform/.tflint.hcl" ".tflint.hcl"
 fi
 if has_stack gh-actions; then
-  copy_file "infrastructure/ci-cd/actionlint.yaml" ".github/actionlint.yaml"
+  copy_file "standards/infrastructure/ci-cd/actionlint.yaml" ".github/actionlint.yaml"
 fi
 
 copy_file ".markdownlint-cli2.yaml" ".markdownlint-cli2.yaml"

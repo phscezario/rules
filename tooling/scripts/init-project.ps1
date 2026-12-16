@@ -177,8 +177,8 @@ Write-Host "Project: $projectName | Stacks: $(if ($Stacks.Count -gt 0) { $Stacks
 # ---------------------------------------------------------------------------
 Write-Host "`nDocumentation snapshot:"
 
-Copy-ProjectDirectory -SourceRelative 'governance' -DestinationRelative 'docs/standards/governance'
-Copy-ProjectDirectory -SourceRelative 'ai' -DestinationRelative 'docs/standards/ai'
+Copy-ProjectDirectory -SourceRelative 'standards/governance' -DestinationRelative 'docs/standards/governance'
+Copy-ProjectDirectory -SourceRelative 'standards/ai' -DestinationRelative 'docs/standards/ai'
 Copy-ProjectDirectory -SourceRelative 'tooling/templates' -DestinationRelative 'docs/standards/templates'
 
 $docDirs = New-Object System.Collections.Generic.List[string]
@@ -240,7 +240,7 @@ if ($Stacks -contains 'gh-actions') {
 }
 
 foreach ($dir in $docDirs) {
-    Copy-ProjectDirectory -SourceRelative $dir -DestinationRelative ('docs/standards/' + $dir)
+    Copy-ProjectDirectory -SourceRelative ('standards/' + $dir) -DestinationRelative ('docs/standards/' + $dir)
 }
 
 # ---------------------------------------------------------------------------
@@ -347,20 +347,20 @@ if ($Stacks -contains 'dotnet') {
 if ($hasInfra) {
     Write-Host "`nInfrastructure configs:"
 
-    Copy-ProjectTextFile -SourceRelative 'infrastructure/yaml/.yamllint' -DestinationRelative '.yamllint'
-    Copy-ProjectTextFile -SourceRelative 'infrastructure/shell/.shellcheckrc' -DestinationRelative '.shellcheckrc'
+    Copy-ProjectTextFile -SourceRelative 'standards/infrastructure/yaml/.yamllint' -DestinationRelative '.yamllint'
+    Copy-ProjectTextFile -SourceRelative 'standards/infrastructure/shell/.shellcheckrc' -DestinationRelative '.shellcheckrc'
 }
 
 if ($Stacks -contains 'docker') {
-    Copy-ProjectTextFile -SourceRelative 'infrastructure/docker/hadolint.yaml' -DestinationRelative '.hadolint.yaml'
+    Copy-ProjectTextFile -SourceRelative 'standards/infrastructure/docker/hadolint.yaml' -DestinationRelative '.hadolint.yaml'
 }
 
 if ($Stacks -contains 'terraform') {
-    Copy-ProjectTextFile -SourceRelative 'infrastructure/terraform/.tflint.hcl' -DestinationRelative '.tflint.hcl'
+    Copy-ProjectTextFile -SourceRelative 'standards/infrastructure/terraform/.tflint.hcl' -DestinationRelative '.tflint.hcl'
 }
 
 if ($Stacks -contains 'gh-actions') {
-    Copy-ProjectTextFile -SourceRelative 'infrastructure/ci-cd/actionlint.yaml' -DestinationRelative '.github/actionlint.yaml'
+    Copy-ProjectTextFile -SourceRelative 'standards/infrastructure/ci-cd/actionlint.yaml' -DestinationRelative '.github/actionlint.yaml'
 }
 
 Copy-ProjectTextFile -SourceRelative '.markdownlint-cli2.yaml' -DestinationRelative '.markdownlint-cli2.yaml'

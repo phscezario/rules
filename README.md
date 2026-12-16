@@ -13,22 +13,30 @@ My personal engineering playbook: principles, workflows, coding standards, linte
 
 ## Repository layout
 
+The root holds only entry points and workspace metadata. Standards live under `standards/`, standalone bootstrap scripts under `bootstrap/`, and packages/configs/templates under `tooling/`.
+
 ```text
-bootstrap-standards.*  Standalone bootstrap (fetch from GitHub + auto-detect stack)
-governance/            Principles, workflows, task management (Jira/DDD/Fibonacci), architecture, quality
-frontend/              JavaScript, TypeScript, React, Angular, Vue, shared tooling rules
-backend/               .NET/C# and Node standards
-infrastructure/        YAML, Docker, Kubernetes, Terraform, shell, CI/CD standards + linter configs
-ai/                    AI engineering rules (core), domain rules, and tool adapters
-tooling/
-  packages/            npm-compatible config packages (@phscezario/*)
-  dotnet/              NuGet package Phscezario.Engineering (globalconfig, props, Roslyn analyzer PHSE0001)
-  templates/           Task, bug, feature spec, ADR, and PR templates
-  gitignore/           Composable .gitignore fragments
-  hooks/               lefthook.yml (pre-commit, commit-msg, pre-push)
-  scripts/             init-project.ps1 and init-project.sh (import standards into a project)
-private/               Personal overrides (gitignored)
+README.md, LICENSE, VERSION     Project overview, license, and playbook version
+AGENTS.md, CLAUDE.md, GEMINI.md AI entry points (plus .cursor/ and .github/copilot-instructions.md)
+bootstrap/                      Standalone scripts: fetch from GitHub + auto-detect project stacks
+standards/                      All standards (copied into projects under docs/standards/)
+  governance/                   Principles, workflows, task management (Jira/DDD/Fibonacci), architecture, quality
+  frontend/                     JavaScript, TypeScript, React, Angular, Vue, shared tooling rules
+  backend/                      .NET/C# and Node standards
+  infrastructure/               YAML, Docker, Kubernetes, Terraform, shell, CI/CD standards + linter configs
+  ai/                           AI engineering rules (core), domain rules, and tool adapters
+tooling/                        Packages, analyzer, templates, gitignore fragments, hooks, and scripts
+  packages/                     npm config packages (@phscezario/*)
+  dotnet/                       NuGet package Phscezario.Engineering + Roslyn analyzer PHSE0001
+  templates/                    Task, bug, feature spec, ADR, and PR templates
+  gitignore/                    Composable .gitignore fragments
+  hooks/                        lefthook.yml (pre-commit, commit-msg, pre-push)
+  scripts/                      init-project.ps1/.sh and pack-local.ps1/.sh
+package.json, package-lock.json Node workspace metadata (packages under tooling/packages/)
+private/                        Personal overrides (gitignored)
 ```
+
+Detailed package installation, hooks, and publishing instructions live in [`tooling/README.md`](tooling/README.md).
 
 ## Quick start — bootstrap from GitHub
 
@@ -39,16 +47,16 @@ The bootstrap scripts fetch the playbook directly from GitHub (`https://github.c
 Place the script in the project folder (or download it there) and run it:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/main/bootstrap/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
 .\bootstrap-standards.ps1
 ```
 
-For a double-click experience, download both `bootstrap-standards.bat` and `bootstrap-standards.ps1` into the project folder and run the `.bat`.
+For a double-click experience, download both `bootstrap-standards.bat` and `bootstrap-standards.ps1` from `bootstrap/` into the project folder and run the `.bat`.
 
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.sh -o bootstrap-standards.sh
+curl -fsSL https://raw.githubusercontent.com/phscezario/rules/main/bootstrap/bootstrap-standards.sh -o bootstrap-standards.sh
 bash bootstrap-standards.sh
 ```
 
@@ -102,7 +110,7 @@ If you already cloned the playbook next to the project:
 
 What it generates (self-contained snapshot — imported projects do not depend on the playbook at runtime):
 
-- `docs/standards/` — copy of `governance/`, `ai/`, `tooling/templates/`, plus the stack standards selected.
+- `docs/standards/` — copy of `standards/governance/`, `standards/ai/`, `tooling/templates/`, plus the stack standards selected from `standards/frontend/`, `standards/backend/`, and `standards/infrastructure/`.
 - `AGENTS.md` (+ `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc` as selected; `.ia/README.md` when the `ia` fallback is selected; opencode and codex use `AGENTS.md` directly).
 - `.standards.json` — playbook version, stacks, adapters, task tool.
 - `eslint.config.js`, `.prettierignore`, `prettier.config.cjs`, `stylelint.config.mjs`, `commitlint.config.cjs` for JS/TS projects.
@@ -110,165 +118,48 @@ What it generates (self-contained snapshot — imported projects do not depend o
 - `.yamllint`, `.shellcheckrc`, `.hadolint.yaml`, `.tflint.hcl`, `.github/actionlint.yaml`, `.markdownlint-cli2.yaml` as applicable.
 - `.gitignore` with a managed block (`# >>> personal-engineering-standards >>>`) composed from OS/IDE basics, secrets, and stack fragments. Standards/configs/docs are versioned in the project; `standards.private/` stays ignored.
 
-## Installing in a new project
-
-The npm and NuGet packages are **not published yet**. Use the local packages/tarballs below until they are published; the generated configs work either way.
-
-### 1. Generate docs and configs
-
-Run `init-project` from this repository (see Quick start). It writes the standards snapshot, AI entry points, linter configs, and the managed `.gitignore` block into the project.
-
-### 2. Install Node tooling (JS/TS projects)
-
-Install from the local package folders (works on the same machine, follows source changes):
-
-```powershell
-$playbook = 'C:\path\to\rules'
-npm install --save-dev eslint typescript prettier stylelint @commitlint/cli `
-  "file:$playbook/tooling/packages/eslint-config" `
-  "file:$playbook/tooling/packages/prettier-config" `
-  "file:$playbook/tooling/packages/stylelint-config" `
-  "file:$playbook/tooling/packages/commitlint-config"
-```
-
-```bash
-# point PLAYBOOK at the playbook checkout (for example ../rules)
-PLAYBOOK="../rules"
-npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
-  "file:$PLAYBOOK/tooling/packages/eslint-config" \
-  "file:$PLAYBOOK/tooling/packages/prettier-config" \
-  "file:$PLAYBOOK/tooling/packages/stylelint-config" \
-  "file:$PLAYBOOK/tooling/packages/commitlint-config"
-```
-
-For a portable snapshot (recommended before sharing/CI), pack tarballs once:
-
-```powershell
-.\tooling\scripts\pack-local.ps1
-```
-
-```bash
-./tooling/scripts/pack-local.sh
-```
-
-Then install the tarballs from `artifacts/npm/`:
-
-```bash
-npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
-  ../Rules/artifacts/npm/phscezario-eslint-config-1.0.0.tgz \
-  ../Rules/artifacts/npm/phscezario-prettier-config-1.0.0.tgz \
-  ../Rules/artifacts/npm/phscezario-stylelint-config-1.0.0.tgz \
-  ../Rules/artifacts/npm/phscezario-commitlint-config-1.0.0.tgz
-```
-
-After publishing to npm, replace the paths with the registry packages:
-
-```bash
-npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
-  @phscezario/eslint-config @phscezario/prettier-config \
-  @phscezario/stylelint-config @phscezario/commitlint-config
-```
-
-### 3. Install the .NET package
-
-Pack once from this repository:
-
-```bash
-dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts/nuget
-```
-
-Add a local source to the project (or to a `NuGet.config` at the repository root):
-
-```xml
-<configuration>
-  <packageSources>
-    <add key="phscezario-local" value="C:\path\to\rules\artifacts\nuget" />
-  </packageSources>
-</configuration>
-```
-
-```bash
-dotnet add package Phscezario.Engineering --version 1.0.0
-```
-
-One-off alternative without a config file:
-
-```bash
-dotnet add package Phscezario.Engineering --version 1.0.0 --source C:\path\to\rules\artifacts\nuget
-```
-
-After publishing to NuGet.org: `dotnet add package Phscezario.Engineering`.
-
-### 4. Finish setup
-
-- Copy `tooling/hooks/lefthook.yml` and run `npx lefthook install` (see Git hooks).
-- Add the quality scripts (`lint`, `format:check`, `test`, `build`, `quality`) to `package.json` as shown in `governance/quality/quality-gates.md`.
-- Run the quality gate before the first commit.
-
-## npm packages
-
-Workspace packages under `tooling/packages/`, publishable to npm and compatible with npm/pnpm/yarn/bun:
-
-| Package | Purpose |
-|---|---|
-| `@phscezario/eslint-config` | ESLint 9 flat config: `base`, `browser`, `node`, `typescript`, `react`, `vue`, `angular`; custom `phscezario/string-quotes` rule |
-| `@phscezario/prettier-config` | Prettier for HTML, CSS, JSON, Markdown, YAML only (never JS/TS) |
-| `@phscezario/stylelint-config` | Stylelint baseline for CSS/SCSS |
-| `@phscezario/commitlint-config` | Conventional Commits rules (headers, types, scopes, line lengths) |
-
-## NuGet package
-
-`Phscezario.Engineering` (`tooling/dotnet/`):
-
-- `buildTransitive/Phscezario.Engineering.props` enables `EnforceCodeStyleInBuild`, `AnalysisLevel latest-recommended`, and registers a global analyzer config.
-- `content/engineering.globalconfig` sets `IDE0011` (mandatory braces) and `IDE0055` (formatting) to errors and nullable warnings to errors.
-- Roslyn analyzer `PHSE0001`: expression-bodied members/lambdas (`=>`) must place the expression on the line after the arrow, with a code fix. Switch expression arms and block bodies are not affected.
-
-```bash
-dotnet add package Phscezario.Engineering
-```
-
-See `tooling/dotnet/README.md` for build, test, and publish commands.
-
 ## Standards index
 
-### Governance
+### [Governance](standards/governance/)
 
-- Principles: `governance/principles/engineering-principles.md`, `clean-code.md`, `solid.md`, `security.md`, `performance.md`, `documentation.md`
-- Workflows: `governance/workflows/git-flow.md`, `branching-strategy.md`, `commit-conventions.md`, `pull-requests.md`, `code-review.md`, `release-management.md`
-- Task management: `governance/task-management/jira-task-standard.md`, `jira-task-example.md`
-- Architecture: `governance/architecture/architecture-principles.md`, `domain-driven-design.md`, `adr-process.md`
-- Quality: `governance/quality/quality-gates.md`, `testing-strategy.md`, `security-checklist.md`
+- Principles: [engineering-principles.md](standards/governance/principles/engineering-principles.md), [clean-code.md](standards/governance/principles/clean-code.md), [solid.md](standards/governance/principles/solid.md), [security.md](standards/governance/principles/security.md), [performance.md](standards/governance/principles/performance.md), [documentation.md](standards/governance/principles/documentation.md)
+- Workflows: [git-flow.md](standards/governance/workflows/git-flow.md), [branching-strategy.md](standards/governance/workflows/branching-strategy.md), [commit-conventions.md](standards/governance/workflows/commit-conventions.md), [pull-requests.md](standards/governance/workflows/pull-requests.md), [code-review.md](standards/governance/workflows/code-review.md), [release-management.md](standards/governance/workflows/release-management.md)
+- Task management: [jira-task-standard.md](standards/governance/task-management/jira-task-standard.md), [jira-task-example.md](standards/governance/task-management/jira-task-example.md)
+- Architecture: [architecture-principles.md](standards/governance/architecture/architecture-principles.md), [domain-driven-design.md](standards/governance/architecture/domain-driven-design.md), [adr-process.md](standards/governance/architecture/adr-process.md)
+- Quality: [quality-gates.md](standards/governance/quality/quality-gates.md), [testing-strategy.md](standards/governance/quality/testing-strategy.md), [security-checklist.md](standards/governance/quality/security-checklist.md)
 
-### Frontend
+### [Frontend](standards/frontend/)
 
-- `frontend/javascript/javascript-standard.md`
-- `frontend/typescript/typescript-standard.md`
-- `frontend/react/react-standard.md`, `frontend/angular/angular-standard.md`, `frontend/vue/vue-standard.md`
-- `frontend/shared/formatting-and-tooling.md`
+- [javascript-standard.md](standards/frontend/javascript/javascript-standard.md) · [typescript-standard.md](standards/frontend/typescript/typescript-standard.md)
+- Frameworks: [react-standard.md](standards/frontend/react/react-standard.md), [angular-standard.md](standards/frontend/angular/angular-standard.md), [vue-standard.md](standards/frontend/vue/vue-standard.md)
+- Shared: [formatting-and-tooling.md](standards/frontend/shared/formatting-and-tooling.md)
 
-### Backend
+### [Backend](standards/backend/)
 
-- `backend/dotnet/dotnet-standard.md`
-- `backend/node/node-standard.md`
+- [dotnet-standard.md](standards/backend/dotnet/dotnet-standard.md) · [node-standard.md](standards/backend/node/node-standard.md)
 
-### Infrastructure
+### [Infrastructure](standards/infrastructure/)
 
-- `infrastructure/yaml/yaml-standard.md`
-- `infrastructure/docker/docker-standard.md`
-- `infrastructure/kubernetes/kubernetes-standard.md`
-- `infrastructure/terraform/terraform-standard.md`
-- `infrastructure/shell/shell-standard.md`
-- `infrastructure/ci-cd/ci-cd-standard.md`
+- [yaml-standard.md](standards/infrastructure/yaml/yaml-standard.md) · [docker-standard.md](standards/infrastructure/docker/docker-standard.md) · [kubernetes-standard.md](standards/infrastructure/kubernetes/kubernetes-standard.md) · [terraform-standard.md](standards/infrastructure/terraform/terraform-standard.md) · [shell-standard.md](standards/infrastructure/shell/shell-standard.md) · [ci-cd-standard.md](standards/infrastructure/ci-cd/ci-cd-standard.md)
+- Linter configs live next to each standard (`.yamllint`, `hadolint.yaml`, `.tflint.hcl`, `.shellcheckrc`, `actionlint.yaml`).
 
-Config files live next to each standard (`.yamllint`, `hadolint.yaml`, `.tflint.hcl`, `.shellcheckrc`, `actionlint.yaml`).
+### [AI](standards/ai/)
 
-### AI
+- Entry points at the root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc`, and the `.ia/README.md` fallback when no AI tool is detected
+- Core rules: `standards/ai/core/` — principles, coding agent rules, code generation, code review, task execution, context management
+- Domain rules: `standards/ai/domains/` — frontend, backend, infrastructure
+- Adapters: `standards/ai/adapters/` — codex, opencode, claude, gemini, copilot, cursor, ia fallback
 
-- Entry points: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc`, and the `.ia/README.md` fallback when no AI tool is detected
-- Core rules: `ai/core/` — principles, coding agent rules, code generation, code review, task execution, context management
-- Domain rules: `ai/domains/` — frontend, backend, infrastructure
-- Adapters: `ai/adapters/` — codex, opencode, claude, gemini, copilot, cursor, ia fallback
+## Tooling
+
+Detailed instructions (installing packages in a new project, local tarballs, hooks, and publishing) are in [`tooling/README.md`](tooling/README.md).
+
+- **npm config packages** (`tooling/packages/`): `@phscezario/eslint-config`, `@phscezario/prettier-config`, `@phscezario/stylelint-config`, `@phscezario/commitlint-config` — publishable and compatible with npm/pnpm/yarn/bun.
+- **NuGet package** (`tooling/dotnet/`): `Phscezario.Engineering` with the mandatory-braces/formatting global config and the `PHSE0001` expression-body analyzer + code fix.
+- **Scripts** (`tooling/scripts/`): `init-project.ps1/.sh` to import standards into a project; `pack-local.ps1/.sh` to build local npm tarballs and the NuGet package.
+- **Templates** (`tooling/templates/`): Jira task/bug, general task, bug, feature specification, ADR, and pull request templates.
+- **Git hooks** (`tooling/hooks/lefthook.yml`): pre-commit formatting, commit-msg commitlint, pre-push quality gate.
+- **Gitignore fragments** (`tooling/gitignore/`): `base`, `dotnet`, `infra`, `node`, `python`, and `secrets` fragments composed by `init-project`.
 
 ## Core formatting rules
 
@@ -301,18 +192,6 @@ Config files live next to each standard (`.yamllint`, `hadolint.yaml`, `.tflint.
 - Commit: mandatory prefix `feat:`, `fix:`, `chore:`, `version:`, or `breaking:` (extended: `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`, `ci:`, `revert:`) with a `Refs: <KEY>` trailer; commitlint enforced.
 - PR title: `<type>(<scope>): <summary> (<KEY>)` — prefix first, same as commits (e.g. `feat(payments): prevent duplicate capture on retry (PAY-123)`); validated by commitlint.
 
-## Git hooks
-
-Copy `tooling/hooks/lefthook.yml` to the project root, then:
-
-```bash
-npm install --save-dev lefthook lefthook install
-```
-
-- `pre-commit`: ESLint `--fix` on staged JS/TS, Prettier `--write` on HTML/CSS/JSON/MD/YAML, `dotnet format --verify-no-changes` on staged C#.
-- `commit-msg`: commitlint.
-- `pre-push`: project quality command (`npm run quality`; adjust for .NET-only projects).
-
 ## Validate this repository
 
 ```bash
@@ -325,20 +204,6 @@ dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj 
 
 CI (`.github/workflows/ci.yml`) runs the same Node and .NET checks plus `yamllint` and `actionlint`. `.github/workflows/pr-conventions.yml` validates PR titles with commitlint and checks branch prefixes.
 
-## Publishing packages (when ready)
-
-```bash
-# npm packages (from repo root after login: npm login)
-npm publish --workspace @phscezario/eslint-config --access public
-npm publish --workspace @phscezario/prettier-config --access public
-npm publish --workspace @phscezario/stylelint-config --access public
-npm publish --workspace @phscezario/commitlint-config --access public
-
-# NuGet package
-dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts
-dotnet nuget push artifacts/Phscezario.Engineering.1.0.0.nupkg --source https://api.nuget.org/v3/index.json --api-key <NUGET_API_KEY>
-```
-
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [`LICENSE`](LICENSE).

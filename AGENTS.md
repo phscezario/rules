@@ -16,7 +16,7 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 
 ## Read before implementing
 
-1. This file and the domain rules in `ai/domains/`.
+1. This file and the domain rules in `standards/ai/domains/`.
 2. The technical standards for the stack in `docs/standards/`.
 3. The task description (Jira/GitHub issue) and its acceptance criteria.
 4. Existing implementations and tests in the affected area.
@@ -47,13 +47,13 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 
 | Topic | Where to look |
 |---|---|
-| AI rules and workflows | `ai/core/` |
-| Domain rules for AI | `ai/domains/` |
-| Principles, Git flow, tasks, architecture, quality | `governance/` |
-| JS/TS/framework standards | `frontend/` |
-| .NET/Node standards | `backend/` |
-| YAML/Docker/K8s/Terraform/CI standards | `infrastructure/` |
-| Jira task standard | `governance/task-management/jira-task-standard.md` |
+| AI rules and workflows | `standards/ai/core/` |
+| Domain rules for AI | `standards/ai/domains/` |
+| Principles, Git flow, tasks, architecture, quality | `standards/governance/` |
+| JS/TS/framework standards | `standards/frontend/` |
+| .NET/Node standards | `standards/backend/` |
+| YAML/Docker/K8s/Terraform/CI standards | `standards/infrastructure/` |
+| Jira task standard | `standards/governance/task-management/jira-task-standard.md` |
 | Templates | `tooling/templates/` |
 
 When standards and an instruction conflict, raise the conflict instead of silently choosing one.

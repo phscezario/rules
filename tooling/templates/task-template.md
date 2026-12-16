@@ -40,4 +40,4 @@
 - [ ] Code review approved
 - [ ] Documentation/ADR updated when applicable
 
-> Jira users: use `tooling/templates/jira-task-template.md` and follow `governance/task-management/jira-task-standard.md`.
+> Jira users: use `jira-task-template.md` and follow `governance/task-management/jira-task-standard.md`.

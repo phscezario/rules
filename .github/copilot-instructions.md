@@ -4,11 +4,11 @@ This project follows the Personal Engineering Standards playbook.
 
 Read `AGENTS.md` first, then the relevant standards:
 
-- Task standard: `governance/task-management/jira-task-standard.md` (or `docs/standards/governance/...` in projects).
-- JavaScript/TypeScript: `frontend/javascript/` and `frontend/typescript/`.
-- C#/.NET: `backend/dotnet/`.
-- Infrastructure: `infrastructure/`.
-- AI rules: `ai/core/`.
+- Task standard: `standards/governance/task-management/jira-task-standard.md` (or `docs/standards/governance/...` in projects).
+- JavaScript/TypeScript: `standards/frontend/javascript/` and `standards/frontend/typescript/`.
+- C#/.NET: `standards/backend/dotnet/`.
+- Infrastructure: `standards/infrastructure/`.
+- AI rules: `standards/ai/core/`.
 
 Mandatory rules for generated code:
 

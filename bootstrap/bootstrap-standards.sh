@@ -499,7 +499,11 @@ script_source="${BASH_SOURCE[0]:-}"
 if [[ ${dry_run} -eq 0 && ${keep_script} -eq 0 && -n "${script_source}" && -f "${script_source}" ]]; then
   script_path="$(cd "$(dirname "${script_source}")" && pwd)/$(basename "${script_source}")"
   script_dir="$(dirname "${script_path}")"
-  if [[ ! -f "${script_dir}/tooling/scripts/init-project.sh" ]]; then
+  is_playbook_checkout=0
+  if [[ "$(basename "${script_dir}")" == "bootstrap" && -f "${script_dir}/../tooling/scripts/init-project.sh" && -f "${script_dir}/../VERSION" ]]; then
+    is_playbook_checkout=1
+  fi
+  if [[ ${is_playbook_checkout} -eq 0 ]]; then
     if rm -f -- "${script_path}"; then
       echo "Removed bootstrap script: ${script_path}"
     else
