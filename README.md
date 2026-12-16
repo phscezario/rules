@@ -14,24 +14,67 @@ My personal engineering playbook: principles, workflows, coding standards, linte
 ## Repository layout
 
 ```text
-governance/        Principles, workflows, task management (Jira/DDD/Fibonacci), architecture, quality
-frontend/          JavaScript, TypeScript, React, Angular, Vue, shared tooling rules
-backend/           .NET/C# and Node standards
-infrastructure/    YAML, Docker, Kubernetes, Terraform, shell, CI/CD standards + linter configs
-ai/                AI engineering rules (core), domain rules, and tool adapters
+bootstrap-standards.*  Standalone bootstrap (fetch from GitHub + auto-detect stack)
+governance/            Principles, workflows, task management (Jira/DDD/Fibonacci), architecture, quality
+frontend/              JavaScript, TypeScript, React, Angular, Vue, shared tooling rules
+backend/               .NET/C# and Node standards
+infrastructure/        YAML, Docker, Kubernetes, Terraform, shell, CI/CD standards + linter configs
+ai/                    AI engineering rules (core), domain rules, and tool adapters
 tooling/
-  packages/        npm-compatible config packages (@phscezario/*)
-  dotnet/          NuGet package Phscezario.Engineering (globalconfig, props, Roslyn analyzer PHSE0001)
-  templates/       Task, bug, feature spec, ADR, and PR templates
-  gitignore/       Composable .gitignore fragments
-  hooks/           lefthook.yml (pre-commit, commit-msg, pre-push)
-  scripts/         init-project.ps1 and init-project.sh (import standards into a project)
-private/           Personal overrides (gitignored)
+  packages/            npm-compatible config packages (@phscezario/*)
+  dotnet/              NuGet package Phscezario.Engineering (globalconfig, props, Roslyn analyzer PHSE0001)
+  templates/           Task, bug, feature spec, ADR, and PR templates
+  gitignore/           Composable .gitignore fragments
+  hooks/               lefthook.yml (pre-commit, commit-msg, pre-push)
+  scripts/             init-project.ps1 and init-project.sh (import standards into a project)
+private/               Personal overrides (gitignored)
 ```
 
-## Quick start — import into a project
+## Quick start — bootstrap from GitHub
 
-Run the bootstrap script from the playbook root:
+The bootstrap scripts fetch the playbook directly from GitHub (`https://github.com/phscezario/rules.git`, `main`), detect the project type automatically, and apply the standards. No local playbook checkout is required.
+
+### Windows (PowerShell)
+
+Place the script in the project folder (or download it there) and run it:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
+.\bootstrap-standards.ps1
+```
+
+For a double-click experience, download both `bootstrap-standards.bat` and `bootstrap-standards.ps1` into the project folder and run the `.bat`.
+
+### Linux / macOS
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.sh -o bootstrap-standards.sh
+bash bootstrap-standards.sh
+```
+
+### What the bootstrap detects
+
+- **Stacks:** `dotnet` (`.sln`/`.slnx`/project files), Node/JS/TS (`package.json`, `tsconfig.json`, TypeScript files/dependency), `react`/`angular`/`vue` (dependencies/config files), `node` (server dependencies or non-browser Node project), `docker` (`Dockerfile`/Compose), `kubernetes` (`k8s/`, `helm/`, `Chart.yaml`, `kustomization.yaml`), `terraform` (`.tf`/`.tfvars`), `gh-actions` (`.github/workflows/*.yml`).
+- **AI adapters:** existing `.claude`/`CLAUDE.md`, `.cursor`, `GEMINI.md`/`.gemini`, `.github/copilot-instructions.md`; falls back to `codex` (`AGENTS.md`).
+- **Fallback:** if no stack is detected, the script asks for a comma-separated list of stacks (or `none`). In non-interactive runs, pass `--stacks` / `-Stacks`.
+
+| Option (PowerShell / bash) | Values |
+|---|---|
+| `-Path` / `--path` | Target project directory (default: current folder) |
+| `-Name` / `--name` | Project name (default: folder name) |
+| `-Stacks` / `--stacks` | Override detection; `dotnet,node,javascript,typescript,react,angular,vue,docker,kubernetes,terraform,gh-actions` or `none` |
+| `-Ai` / `--ai` | Override detection; `codex,claude,copilot,cursor,gemini` |
+| `-TaskTool` / `--task-tool` | `jira,github,linear,azure` (default `jira`) |
+| `-JiraKey` / `--jira-key` | Jira project key, e.g. `APP` |
+| `-Repo` / `--repo` | Playbook git repository (default `https://github.com/phscezario/rules.git`) |
+| `-Ref` / `--ref` | Branch or tag to fetch (default `main`) |
+| `-PlaybookPath` / `--playbook-path` | Use a local checkout instead of fetching from GitHub |
+| `-DryRun` / `--dry-run` | Show files without writing |
+| `-Force` / `--force` | Overwrite generated files |
+
+### Direct init from a checkout
+
+If you already cloned the playbook next to the project:
 
 ```powershell
 .\tooling\scripts\init-project.ps1 -Path ..\my-app -Name MyApp `
@@ -77,20 +120,22 @@ Run `init-project` from this repository (see Quick start). It writes the standar
 Install from the local package folders (works on the same machine, follows source changes):
 
 ```powershell
+$playbook = 'C:\path\to\rules'
 npm install --save-dev eslint typescript prettier stylelint @commitlint/cli `
-  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/eslint-config" `
-  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/prettier-config" `
-  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/stylelint-config" `
-  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/commitlint-config"
+  "file:$playbook/tooling/packages/eslint-config" `
+  "file:$playbook/tooling/packages/prettier-config" `
+  "file:$playbook/tooling/packages/stylelint-config" `
+  "file:$playbook/tooling/packages/commitlint-config"
 ```
 
 ```bash
-# adjust ../Rules to the playbook location (Git Bash: /c/Drive/Pessoal/Projetos/Rules; Linux/macOS: ~/Rules)
+# point PLAYBOOK at the playbook checkout (for example ../rules)
+PLAYBOOK="../rules"
 npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
-  "file:../Rules/tooling/packages/eslint-config" \
-  "file:../Rules/tooling/packages/prettier-config" \
-  "file:../Rules/tooling/packages/stylelint-config" \
-  "file:../Rules/tooling/packages/commitlint-config"
+  "file:$PLAYBOOK/tooling/packages/eslint-config" \
+  "file:$PLAYBOOK/tooling/packages/prettier-config" \
+  "file:$PLAYBOOK/tooling/packages/stylelint-config" \
+  "file:$PLAYBOOK/tooling/packages/commitlint-config"
 ```
 
 For a portable snapshot (recommended before sharing/CI), pack tarballs once:
@@ -134,7 +179,7 @@ Add a local source to the project (or to a `NuGet.config` at the repository root
 ```xml
 <configuration>
   <packageSources>
-    <add key="phscezario-local" value="C:\Drive\Pessoal\Projetos\Rules\artifacts\nuget" />
+    <add key="phscezario-local" value="C:\path\to\rules\artifacts\nuget" />
   </packageSources>
 </configuration>
 ```
@@ -146,7 +191,7 @@ dotnet add package Phscezario.Engineering --version 1.0.0
 One-off alternative without a config file:
 
 ```bash
-dotnet add package Phscezario.Engineering --version 1.0.0 --source C:\Drive\Pessoal\Projetos\Rules\artifacts\nuget
+dotnet add package Phscezario.Engineering --version 1.0.0 --source C:\path\to\rules\artifacts\nuget
 ```
 
 After publishing to NuGet.org: `dotnet add package Phscezario.Engineering`.
