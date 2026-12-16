@@ -399,16 +399,9 @@ finally {
 if (-not $DryRun -and -not $KeepScript -and -not [string]::IsNullOrWhiteSpace($PSCommandPath)) {
     $scriptFullPath = [System.IO.Path]::GetFullPath($PSCommandPath)
     $scriptDirectory = Split-Path -Parent $scriptFullPath
-    $isPlaybookCheckout = $false
-
-    if ((Split-Path -Leaf $scriptDirectory) -eq 'bootstrap') {
-        $repoCandidate = Split-Path -Parent $scriptDirectory
-        $hasInitScript = Test-Path -LiteralPath (Join-Path $repoCandidate 'tooling\scripts\init-project.ps1') -PathType Leaf
-        $hasVersionFile = Test-Path -LiteralPath (Join-Path $repoCandidate 'VERSION') -PathType Leaf
-        if ($hasInitScript -and $hasVersionFile) {
-            $isPlaybookCheckout = $true
-        }
-    }
+    $hasInitScript = Test-Path -LiteralPath (Join-Path $scriptDirectory 'tooling\scripts\init-project.ps1') -PathType Leaf
+    $hasVersionFile = Test-Path -LiteralPath (Join-Path $scriptDirectory 'VERSION') -PathType Leaf
+    $isPlaybookCheckout = $hasInitScript -and $hasVersionFile
 
     if (-not $isPlaybookCheckout -and (Test-Path -LiteralPath $scriptFullPath -PathType Leaf)) {
         try {

@@ -11,7 +11,7 @@ for %%A in (%*) do (
 )
 if not "%EXITCODE%"=="0" goto done
 if "%KEEP%"=="1" goto done
-if exist "%~dp0..\VERSION" if exist "%~dp0..\tooling\scripts\init-project.ps1" goto done
+if exist "%~dp0VERSION" if exist "%~dp0tooling\scripts\init-project.ps1" goto done
 (goto) 2>nul & del "%~f0"
 :done
 exit /b %EXITCODE%

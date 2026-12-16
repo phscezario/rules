@@ -124,7 +124,7 @@ npm install --save-dev lefthook lefthook install
 
 ## Scripts
 
-- `tooling/scripts/init-project.ps1` / `init-project.sh` — import the standards snapshot, linter configs, AI entry points, and managed `.gitignore` block into a project. Usually invoked by the standalone bootstrap scripts under `bootstrap/`.
+- `tooling/scripts/init-project.ps1` / `init-project.sh` — import the standards snapshot, linter configs, AI entry points, and managed `.gitignore` block into a project. Usually invoked by the standalone `bootstrap-standards.*` scripts at the repository root.
 - `tooling/scripts/pack-local.ps1` / `pack-local.sh` — build local npm tarballs under `artifacts/npm/` and pack the NuGet package under `artifacts/nuget/`.
 
 ## Publishing packages (when ready)

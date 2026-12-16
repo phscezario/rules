@@ -13,12 +13,12 @@ My personal engineering playbook: principles, workflows, coding standards, linte
 
 ## Repository layout
 
-The root holds only entry points and workspace metadata. Standards live under `standards/`, standalone bootstrap scripts under `bootstrap/`, and packages/configs/templates under `tooling/`.
+The root holds only entry points, bootstrap scripts, and workspace metadata. Standards live under `standards/` and packages/configs/templates under `tooling/`.
 
 ```text
 README.md, LICENSE, VERSION     Project overview, license, and playbook version
 AGENTS.md, CLAUDE.md, GEMINI.md AI entry points (plus .cursor/ and .github/copilot-instructions.md)
-bootstrap/                      Standalone scripts: fetch from GitHub + auto-detect project stacks
+bootstrap-standards.*           Standalone scripts: fetch from GitHub + auto-detect project stacks
 standards/                      All standards (copied into projects under docs/standards/)
   governance/                   Principles, workflows, task management (Jira/DDD/Fibonacci), architecture, quality
   frontend/                     JavaScript, TypeScript, React, Angular, Vue, shared tooling rules
@@ -47,16 +47,16 @@ The bootstrap scripts fetch the playbook directly from GitHub (`https://github.c
 Place the script in the project folder (or download it there) and run it:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/main/bootstrap/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
 .\bootstrap-standards.ps1
 ```
 
-For a double-click experience, download both `bootstrap-standards.bat` and `bootstrap-standards.ps1` from `bootstrap/` into the project folder and run the `.bat`.
+For a double-click experience, download both `bootstrap-standards.bat` and `bootstrap-standards.ps1` into the project folder and run the `.bat`.
 
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phscezario/rules/main/bootstrap/bootstrap-standards.sh -o bootstrap-standards.sh
+curl -fsSL https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.sh -o bootstrap-standards.sh
 bash bootstrap-standards.sh
 ```
 
