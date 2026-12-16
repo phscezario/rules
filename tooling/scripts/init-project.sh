@@ -505,6 +505,12 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 - **C# / .NET:** 4-space indent; Allman braces; braces mandatory for `if`/`else`/loops; functions use blocks; expression-bodied members/lambdas (`=>`) only with the expression on the line after `=>` (analyzer `PHSE0001`); strings use double quotes.
 - **YAML / JSON / CI / shell:** 2-space indent unless the tool requires otherwise.
 
+## Branch, commit, and PR prefixes
+
+- **Branch:** `<prefix>/<KEY>-<short-title>`. Simple flow: `release/<KEY>-<short-title>` for every work branch; only `release/*` is a release branch. Full Git Flow: `feat/`, `fix/`, `chore/`, `task/` for in-progress work and `release/<X.Y.Z>` for release stabilization.
+- **Commit:** mandatory prefix `feat:`, `fix:`, `chore:`, `version:`, or `breaking:` (extended: `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`, `ci:`, `revert:`) with a `Refs: <KEY>` trailer.
+- **PR title:** `<type>(<scope>): <summary> (<KEY>)` — prefix first, same as commits.
+
 ## After implementing
 
 1. Run the quality gate (lint, format check, tests, build).

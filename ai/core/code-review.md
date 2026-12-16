@@ -16,6 +16,7 @@ Act as a strict but pragmatic reviewer. Review the diff against the task and the
 10. **Compatibility:** breaking changes to APIs, events, schemas, or configuration documented and versioned?
 11. **Observability:** logs, metrics, and traces for new critical paths.
 12. **Hygiene:** no unrelated changes, no debug code, no disabled lint rules, docs updated.
+13. **Conventions:** branch starts with a valid prefix (`release/`, `task/`, `feat/`, `fix/`, `chore/`, ...), PR title starts with a commit prefix (`feat:`, `fix:`, `chore:`, `version:`, `breaking:`), commits use a valid type with `Refs: <KEY>`.
 
 ## Output format
 

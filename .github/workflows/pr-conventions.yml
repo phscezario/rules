@@ -1,0 +1,34 @@
+name: pr-conventions
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  conventions:
+    name: PR title and branch prefix
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint --config tooling/packages/commitlint-config/index.cjs
+      - name: Validate branch prefix
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          pattern='^(task|release|feat|fix|chore|hotfix|docs|refactor|spike)/[A-Za-z0-9][A-Za-z0-9._-]*$'
+          if [[ ! "$HEAD_REF" =~ $pattern ]]; then
+            echo "Branch '$HEAD_REF' must follow <prefix>/<task-or-feature> (for example release/PAY-123-refresh-token-rotation)." >&2
+            exit 1
+          fi

@@ -174,17 +174,16 @@ Backlog → Ready (Refined) → In Progress → In Review → Done
 
 ## 8. Branch, commit, and PR linkage
 
-- **Branch**: `<type>/<JIRA-KEY>-<short-kebab-title>` — types: `feature`, `fix`, `hotfix`, `release`, `chore`, `spike`, `docs`.
-  - Example: `feature/PAY-123-refresh-token-rotation`
-- **Commit**: Conventional Commits header, with the Jira key in a trailer:
+- **Branch**: `<prefix>/<JIRA-KEY>-<short-kebab-title>` — prefixes: `release`, `task`, `feat`, `fix`, `chore`, `hotfix`, `docs`, `refactor`, `spike`. In simple flow (small teams), every work branch uses `release/` (`release/PAY-123-refresh-token-rotation`); only `release/*` is treated as a release branch. In full Git Flow, ongoing tasks use `feat/`, `fix/`, `chore/`, `task/` (e.g., `feat/PAY-123-refresh-token-rotation`) and `release/<X.Y.Z>` is reserved for release stabilization. See `governance/workflows/branching-strategy.md`.
+- **Commit**: Conventional Commits header with a mandatory prefix (`feat:`, `fix:`, `chore:`, `version:`, `breaking:`; extended types `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`, `ci:`, `revert:`), plus the Jira key in a trailer:
 
   ```text
-  feat(auth): rotate refresh token on every use
+  feat(auth): rotate refresh token on every use (PAY-123)
 
   Refs: PAY-123
   ```
 
-- **PR title**: `[<JIRA-KEY>] <type>(<scope>): <summary>` (link the Jira issue in the PR description).
+- **PR title**: `<type>(<scope>): <summary> (<JIRA-KEY>)` — the prefix is mandatory and must be the first token, using the same types as commits (`feat:`, `fix:`, `chore:`, `version:`, `breaking:`). Example: `feat(payments): prevent duplicate capture on retry (PAY-123)`. Link the Jira issue in the PR description; commitlint validates the title.
 - **Done rule**: Jira moves to Done only after the PR is merged, the quality gate is green, and ACs are verified.
 
 ## 9. Bug tasks

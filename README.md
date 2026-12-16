@@ -64,6 +64,99 @@ What it generates (self-contained snapshot — imported projects do not depend o
 - `.yamllint`, `.shellcheckrc`, `.hadolint.yaml`, `.tflint.hcl`, `.github/actionlint.yaml`, `.markdownlint-cli2.yaml` as applicable.
 - `.gitignore` with a managed block (`# >>> personal-engineering-standards >>>`) composed from OS/IDE basics, secrets, and stack fragments. Standards/configs/docs are versioned in the project; `standards.private/` stays ignored.
 
+## Installing in a new project
+
+The npm and NuGet packages are **not published yet**. Use the local packages/tarballs below until they are published; the generated configs work either way.
+
+### 1. Generate docs and configs
+
+Run `init-project` from this repository (see Quick start). It writes the standards snapshot, AI entry points, linter configs, and the managed `.gitignore` block into the project.
+
+### 2. Install Node tooling (JS/TS projects)
+
+Install from the local package folders (works on the same machine, follows source changes):
+
+```powershell
+npm install --save-dev eslint typescript prettier stylelint @commitlint/cli `
+  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/eslint-config" `
+  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/prettier-config" `
+  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/stylelint-config" `
+  "file:C:/Drive/Pessoal/Projetos/Rules/tooling/packages/commitlint-config"
+```
+
+```bash
+# adjust ../Rules to the playbook location (Git Bash: /c/Drive/Pessoal/Projetos/Rules; Linux/macOS: ~/Rules)
+npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
+  "file:../Rules/tooling/packages/eslint-config" \
+  "file:../Rules/tooling/packages/prettier-config" \
+  "file:../Rules/tooling/packages/stylelint-config" \
+  "file:../Rules/tooling/packages/commitlint-config"
+```
+
+For a portable snapshot (recommended before sharing/CI), pack tarballs once:
+
+```powershell
+.\tooling\scripts\pack-local.ps1
+```
+
+```bash
+./tooling/scripts/pack-local.sh
+```
+
+Then install the tarballs from `artifacts/npm/`:
+
+```bash
+npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
+  ../Rules/artifacts/npm/phscezario-eslint-config-1.0.0.tgz \
+  ../Rules/artifacts/npm/phscezario-prettier-config-1.0.0.tgz \
+  ../Rules/artifacts/npm/phscezario-stylelint-config-1.0.0.tgz \
+  ../Rules/artifacts/npm/phscezario-commitlint-config-1.0.0.tgz
+```
+
+After publishing to npm, replace the paths with the registry packages:
+
+```bash
+npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
+  @phscezario/eslint-config @phscezario/prettier-config \
+  @phscezario/stylelint-config @phscezario/commitlint-config
+```
+
+### 3. Install the .NET package
+
+Pack once from this repository:
+
+```bash
+dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts/nuget
+```
+
+Add a local source to the project (or to a `NuGet.config` at the repository root):
+
+```xml
+<configuration>
+  <packageSources>
+    <add key="phscezario-local" value="C:\Drive\Pessoal\Projetos\Rules\artifacts\nuget" />
+  </packageSources>
+</configuration>
+```
+
+```bash
+dotnet add package Phscezario.Engineering --version 1.0.0
+```
+
+One-off alternative without a config file:
+
+```bash
+dotnet add package Phscezario.Engineering --version 1.0.0 --source C:\Drive\Pessoal\Projetos\Rules\artifacts\nuget
+```
+
+After publishing to NuGet.org: `dotnet add package Phscezario.Engineering`.
+
+### 4. Finish setup
+
+- Copy `tooling/hooks/lefthook.yml` and run `npx lefthook install` (see Git hooks).
+- Add the quality scripts (`lint`, `format:check`, `test`, `build`, `quality`) to `package.json` as shown in `governance/quality/quality-gates.md`.
+- Run the quality gate before the first commit.
+
 ## npm packages
 
 Workspace packages under `tooling/packages/`, publishable to npm and compatible with npm/pnpm/yarn/bun:
@@ -156,9 +249,9 @@ Config files live next to each standard (`.yamllint`, `hadolint.yaml`, `.tflint.
 - Jira summary: `[<ProjectName>] - <Imperative, specific title>`.
 - Jira description: DDD fields (Context/Bounded Context, Problem, Objective, Ubiquitous Language, Aggregates/Entities/VOs, Business Rules, Acceptance Criteria, Technical Considerations, Out of Scope, Dependencies & Risks, Definition of Done).
 - Estimation: Fibonacci `1, 2, 3, 5, 8, 13, 21`; **8+ points must be split**. 8 is a hard ceiling allowed only as an approved, justified exception; `13+` is never accepted. Spikes are timeboxed and unestimated.
-- Branch: `<type>/<KEY>-<short-kebab-title>` (e.g. `feature/PAY-123-refresh-token-rotation`).
-- Commit: Conventional Commits with a `Refs: <KEY>` trailer (commitlint enforced).
-- PR title: `[<KEY>] <type>(<scope>): <summary>`; PR template in `.github/pull_request_template.md`.
+- Branch: `<prefix>/<KEY>-<short-kebab-title>`. Simple flow (small teams): `release/<KEY>-<short-title>` for every work branch; only `release/*` is treated as a release branch. Full Git Flow: `feat/`, `fix/`, `chore/`, `task/` for in-progress work and `release/<X.Y.Z>` for stabilization.
+- Commit: mandatory prefix `feat:`, `fix:`, `chore:`, `version:`, or `breaking:` (extended: `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`, `ci:`, `revert:`) with a `Refs: <KEY>` trailer; commitlint enforced.
+- PR title: `<type>(<scope>): <summary> (<KEY>)` — prefix first, same as commits (e.g. `feat(payments): prevent duplicate capture on retry (PAY-123)`); validated by commitlint.
 
 ## Git hooks
 
@@ -182,7 +275,7 @@ dotnet test tooling/dotnet/Phscezario.Engineering.Analyzers.Tests/Phscezario.Eng
 dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same Node and .NET checks plus `yamllint` and `actionlint`.
+CI (`.github/workflows/ci.yml`) runs the same Node and .NET checks plus `yamllint` and `actionlint`. `.github/workflows/pr-conventions.yml` validates PR titles with commitlint and checks branch prefixes.
 
 ## Publishing packages (when ready)
 

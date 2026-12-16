@@ -76,7 +76,7 @@ A capture request retried with the same idempotency key produces exactly one cha
 
 ## Definition of Done
 
-- [ ] Implementation complete and merged into `develop`
+- [ ] Implementation complete and merged into the target branch (`main` or `develop`)
 - [ ] All Acceptance Criteria verified
 - [ ] Unit and integration tests added and passing
 - [ ] Quality gate green (`lint`, `format`, `test`)
@@ -87,6 +87,7 @@ A capture request retried with the same idempotency key produces exactly one cha
 
 ---
 
-**Branch:** `feature/PAY-123-prevent-duplicate-payment-capture`
-**PR title:** `[PAY-123] feat(payments): prevent duplicate capture on retry`
+**Branch:** `release/PAY-123-prevent-duplicate-payment-capture` (simple flow) or `feat/PAY-123-prevent-duplicate-payment-capture` (full Git Flow)
+**PR title:** `feat(payments): prevent duplicate capture on retry (PAY-123)`
+**Commit prefix:** `feat:`
 **Commit trailer:** `Refs: PAY-123`

@@ -1,51 +1,81 @@
 # Branching Strategy
 
-## Naming convention
+Branch names carry the **type prefix** of the work, the task key/number (when one exists), and a short description. Only `release/*` branches are treated as release branches; every other prefix is an in-progress task branch.
+
+## Format
 
 ```text
-<type>/<KEY>-<short-kebab-title>
+<prefix>/<task-key-or-number>-<short-kebab-title>
+<prefix>/<feature-name>
 ```
 
-- `<type>`: `feature`, `fix`, `hotfix`, `release`, `chore`, `refactor`, `docs`, `spike`.
-- `<KEY>`: task key (Jira/GitHub/Linear), e.g. `PAY-123`. When there is no task key, omit it: `chore/update-dependencies`.
-- `<short-kebab-title>`: 2–5 words, lowercase, hyphens, describing the outcome.
-- `release/*` uses only the version: `release/1.4.0`.
+- `<prefix>`: one of the prefixes listed below, followed by `/`.
+- Task key/number is optional when there is no task: lowercase kebab-case description only (`chore/update-dependencies`).
+- Short title: 2–5 words, lowercase kebab-case, no spaces or accents; uppercase task keys are allowed (`PAY-123`).
+- Full Git Flow release branches use SemVer only: `release/1.4.0`.
+
+## Choosing the workflow profile
+
+| Context | Work branches | Release branch | Merge target |
+|---|---|---|---|
+| **Small team / simple flow** (default for personal projects) | `release/<task-or-feature>` for every work item (optionally `task/<task>` for work that must not ship yet) | `release/*` itself | `main` |
+| **Larger team / full Git Flow** | `feat/<task>`, `fix/<task>`, `chore/<task>`, `task/<task>`, `refactor/<task>`, `docs/<task>` | `release/<X.Y.Z>` only, for stabilization | work → `develop`; release → `main` (and back-merge) + `develop` |
+
+- **Small teams:** start every branch as `release/<task-number-or-feature>` (for example `release/PAY-123-refresh-token-rotation`). The extra type prefixes become irrelevant, and `release/*` gives CI/CD one unambiguous rule: only branches with this prefix are releasable.
+- **Larger teams:** keep `feat/`, `fix/`, `chore/`, `task/`, etc. for in-progress work and reserve `release/` for the release stabilization branch. This keeps the release boundary explicit and lets pipelines target `release/*` without ambiguity.
+
+## Prefixes
+
+| Prefix | Use for | Model |
+|---|---|---|
+| `release` | Work branch `release/<task-number-or-feature>` (simple flow) or stabilization `release/<X.Y.Z>` (full Git Flow) | Both |
+| `task` | Generic in-progress task branch: `task/<KEY>-<short-title>` or `task/<number>-<short-title>` | Both |
+| `feat` | New capability | Full Git Flow |
+| `fix` | Non-urgent defect fix | Full Git Flow |
+| `chore` | Maintenance, dependencies, tooling | Full Git Flow |
+| `hotfix` | Urgent production fix branched from `main` | Both (production incidents) |
+| `docs` | Documentation-only change | Full Git Flow |
+| `refactor` | Behavior-preserving restructuring | Full Git Flow |
+| `spike` | Timeboxed investigation (no merge to long-lived branches) | Both |
+
+## Examples
 
 | Good | Bad | Why |
 |---|---|---|
-| `feature/PAY-123-refresh-token-rotation` | `feature/new-feature` | No key, no meaning |
-| `fix/PAY-201-duplicate-capture-retry` | `fix/bug` | Vague |
-| `hotfix/PAY-310-null-customer-profile` | `hotfix_paulo` | Wrong format, personal name |
-| `release/2.1.0` | `release/final` | Must be a SemVer version |
+| `release/PAY-123-refresh-token-rotation` | `PAY-123` | Missing prefix and description |
+| `release/123-checkout-redesign` | `release/final` | No task number/feature meaning |
+| `release/checkout-redesign` | `new-feature` | Missing prefix |
+| `task/PAY-201-duplicate-capture-retry` | `task/fix` | Vague |
+| `feat/PAY-210-pix-refund` | `feature/new-feature` | Non-standard prefix (`feat` is the prefix) |
+| `fix/PAY-201-duplicate-capture` | `fix/bug` | Vague |
+| `chore/update-dependencies` | `hotfix_paulo` | Wrong format, personal name |
+| `release/2.1.0` (full Git Flow) | `release/v2.1` | Must be SemVer in full Git Flow |
+| `hotfix/PAY-310-null-profile` | `urgent` | Missing prefix and key |
 
-## When to create a branch
+## Branch lifecycle
 
-Create a branch as soon as you start changing code for a task. One task = one branch = one PR. If the work grows beyond the task, split it and open separate branches/PRs linked with `blocks` / `is blocked by`.
-
-## Keeping branches current
-
-- Update from `develop` at least daily while the PR is open.
-- Rebase (`git rebase origin/develop`) for private branches; merge (`git merge origin/develop`) for shared branches.
-- Never merge `develop` into `main` directly.
+1. Branch from the target: `main` in the simple flow, `develop` in full Git Flow (or `main` for `hotfix/*`).
+2. One task = one branch = one PR. If the work grows beyond the task, split it and link tasks with `blocks` / `is blocked by`.
+3. Update from the target branch at least daily while the PR is open: rebase for private branches, merge for shared branches.
+4. Never commit directly to `main`/`develop`; only `release/*` and `hotfix/*` merge into `main`.
+5. Never force-push shared branches (`main`, `develop`, `release/*`, or branches with open PRs reviewed by others).
+6. Delete the branch after merge.
 
 ## Merging
 
 | Source → target | Strategy | Notes |
 |---|---|---|
-| `feature/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*` → `develop` | Squash merge | PR title becomes the commit (Conventional Commit + key) |
-| `release/*` → `main` | Merge commit (no squash) | Tag `vX.Y.Z` on `main` |
-| `release/*` → `develop` | Merge commit | Back-merge after release |
-| `hotfix/*` → `main` | Squash or merge commit | Tag `vX.Y.Z+1`; back-merge into `develop` |
+| Work branches (`release/*` in simple flow, `feat/*`, `fix/*`, `chore/*`, `task/*`, `refactor/*`, `docs/*`) → `main` (simple) or `develop` (Git Flow) | Squash merge | PR title (with its `feat:` / `fix:` / `chore:` / `version:` / `breaking:` prefix) becomes the commit |
+| `release/<X.Y.Z>` → `main` (full Git Flow) | Merge commit (no squash) | Tag `vX.Y.Z` on `main` |
+| `release/*` → `develop` (back-merge) | Merge commit | After release |
+| `hotfix/*` → `main` | Squash or merge commit | Tag `vX.Y.(Z+1)`; back-merge into `develop` |
 
-Rules:
-
-- Requirements before merging: approved PR, all checks green, no unresolved conversations, task acceptance criteria verified.
-- Delete the branch after merge.
-- Protected branches: no direct pushes, no force pushes, linear history enforced where the merge strategy allows.
+Requirements before merging: approved PR, all checks green, no unresolved conversations, task acceptance criteria verified.
 
 ## Repository settings (GitHub)
 
 - Protect `main` and `develop`: require PR, require status checks, require at least 1 approval, dismiss stale approvals on new commits, require conversation resolution, block force pushes and deletions.
+- Only `release/*` and `hotfix/*` are allowed to target `main`; in the simple flow the work branch itself uses the `release/` prefix.
 - Enable automatic deletion of head branches after merge.
 - Require signed commits and/or verified tags when the organization supports it.
 
@@ -53,6 +83,6 @@ Rules:
 
 | Context | Model |
 |---|---|
-| Product with scheduled releases | Full Git Flow (`main` + `develop` + `release/*`) |
-| Continuous delivery / small team | `main` + short-lived branches, release tags only |
-| Library / package | `main` + short-lived branches; SemVer tags and changelog on every release |
+| Personal projects / small team, continuous delivery | Simple flow: `release/<task-or-feature>` branches from `main`, tagged releases on `main` |
+| Product with scheduled releases or multiple teams | Full Git Flow: `main` + `develop` + `feat/`/`fix/`/`chore/`/`task/` + `release/<X.Y.Z>` |
+| Library / package | Simple flow; SemVer tags and changelog on every release |

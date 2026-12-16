@@ -15,5 +15,6 @@ Mandatory rules for generated code:
 - JS/TS: 2 spaces, semicolons always, single quotes (backticks for apostrophes/interpolation), braces everywhere, `else` on a new line, never `} else {`.
 - C#: 4 spaces, Allman braces, braces mandatory for `if`/`else`/loops, arrow bodies (`=>`) on the next line, double-quoted strings.
 - Add or update tests for every behavior change.
-- Follow Conventional Commits with a `Refs: <TASK-KEY>` trailer.
+- Branches start with `release/` (simple flow; only `release/*` is a release branch) or `feat/`, `fix/`, `chore/`, `task/` (full Git Flow).
+- Commits and PR titles start with a mandatory prefix: `feat:`, `fix:`, `chore:`, `version:`, or `breaking:`; include a `Refs: <TASK-KEY>` trailer.
 - Run the project quality gate before finishing; do not claim checks that were not run.
