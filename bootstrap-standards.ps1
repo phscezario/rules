@@ -43,13 +43,15 @@ param(
 
     [switch]$Force,
 
-    [switch]$DryRun
+    [switch]$DryRun,
+
+    [switch]$KeepScript
 )
 
 $ErrorActionPreference = 'Stop'
 
 $validStacks = @('dotnet', 'node', 'javascript', 'typescript', 'react', 'angular', 'vue', 'docker', 'kubernetes', 'terraform', 'gh-actions')
-$validAi = @('codex', 'claude', 'copilot', 'cursor', 'gemini')
+$validAi = @('codex', 'opencode', 'claude', 'copilot', 'cursor', 'gemini', 'ia')
 
 function ConvertTo-NormalizedList {
     param([string[]]$Items)
@@ -289,6 +291,9 @@ if (-not $stacksProvided) {
 
 if (-not $aiProvided) {
     $detectedAi = New-Object System.Collections.Generic.List[string]
+    if ((Test-Path -LiteralPath (Join-Path $targetPath '.opencode')) -or (Test-Path -LiteralPath (Join-Path $targetPath 'opencode.json')) -or (Test-Path -LiteralPath (Join-Path $targetPath 'opencode.jsonc'))) {
+        $detectedAi.Add('opencode')
+    }
     if ((Test-Path -LiteralPath (Join-Path $targetPath '.claude')) -or (Test-Path -LiteralPath (Join-Path $targetPath 'CLAUDE.md'))) {
         $detectedAi.Add('claude')
     }
@@ -301,8 +306,11 @@ if (-not $aiProvided) {
     if (Test-Path -LiteralPath (Join-Path $targetPath '.github/copilot-instructions.md')) {
         $detectedAi.Add('copilot')
     }
+    if (Test-Path -LiteralPath (Join-Path $targetPath '.ia')) {
+        $detectedAi.Add('ia')
+    }
     if ($detectedAi.Count -eq 0) {
-        $detectedAi.Add('codex')
+        $detectedAi.Add('ia')
     }
     $Ai = $detectedAi.ToArray()
 }
@@ -383,5 +391,23 @@ try {
 finally {
     if ($tempRoot -and (Test-Path -LiteralPath $tempRoot)) {
         Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# Remove the bootstrap copy after a successful run. Keep it on dry-run, on
+# failure, when -KeepScript is passed, or when running inside the playbook repo.
+if (-not $DryRun -and -not $KeepScript -and -not [string]::IsNullOrWhiteSpace($PSCommandPath)) {
+    $scriptFullPath = [System.IO.Path]::GetFullPath($PSCommandPath)
+    $scriptDirectory = Split-Path -Parent $scriptFullPath
+    $isPlaybookCheckout = Test-Path -LiteralPath (Join-Path $scriptDirectory 'tooling\scripts\init-project.ps1') -PathType Leaf
+
+    if (-not $isPlaybookCheckout -and (Test-Path -LiteralPath $scriptFullPath -PathType Leaf)) {
+        try {
+            Remove-Item -LiteralPath $scriptFullPath -Force -ErrorAction Stop
+            Write-Host "Removed bootstrap script: $scriptFullPath"
+        }
+        catch {
+            Write-Warning "Could not remove bootstrap script: $($_.Exception.Message)"
+        }
     }
 }

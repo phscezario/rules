@@ -39,7 +39,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $validStacks = @('dotnet', 'node', 'javascript', 'typescript', 'react', 'angular', 'vue', 'docker', 'kubernetes', 'terraform', 'gh-actions')
-$validAi = @('codex', 'claude', 'copilot', 'cursor', 'gemini')
+$validAi = @('codex', 'opencode', 'claude', 'copilot', 'cursor', 'gemini', 'ia')
 
 foreach ($stack in $Stacks) {
     if ($validStacks -notcontains $stack) {
@@ -558,7 +558,26 @@ Follow `AGENTS.md` and the standards under `docs/standards/`.
     Write-ProjectFile -RelativePath '.cursor/rules/standards.mdc' -Content ($cursorContent + "`n")
 }
 
-# codex uses AGENTS.md directly (no extra file)
+if ($Ai -contains 'ia') {
+    $iaContent = @'
+# AI Integration Pending
+
+This project was bootstrapped with Personal Engineering Standards v{{VERSION}}, but no AI coding tool was detected automatically.
+
+Tell your coding agent to incorporate these instructions into its own project setup:
+
+1. Read `../AGENTS.md` and the standards under `../docs/standards/`.
+2. Follow the mandatory formatting, branch/commit/PR, task, testing, and quality rules.
+3. Reference the standards instead of duplicating them.
+4. Keep `../standards.private/` out of version control if present.
+
+You can remove the `.ia/` folder after the agent incorporates the instructions.
+'@
+    $iaContent = $iaContent.Replace('{{VERSION}}', $version)
+    Write-ProjectFile -RelativePath '.ia/README.md' -Content ($iaContent + "`n")
+}
+
+# codex and opencode use AGENTS.md directly (no extra file)
 
 # ---------------------------------------------------------------------------
 # 7. Manifest

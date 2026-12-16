@@ -9,7 +9,7 @@ My personal engineering playbook: principles, workflows, coding standards, linte
 - **Universal + Hybrid.** Quality, security, and consistency rules are **MUST** for every project. Architecture and framework choices are **SHOULD** and must be justified by a real problem.
 - **Rules are executable.** Formatting and correctness are enforced by ESLint Stylistic, Prettier (non-JS), Stylelint, commitlint, .NET analyzers, and CI — not by memory.
 - **Hybrid public repository.** The playbook is public; the `private/` folder and `standards.private/` in projects are gitignored for local/personal overrides.
-- **AI-agnostic.** One set of rules, thin adapter files for Codex/AGENTS.md, Claude Code, Gemini, GitHub Copilot, and Cursor.
+- **AI-agnostic.** One set of rules, thin adapter files for Codex/AGENTS.md, OpenCode, Claude Code, Gemini, GitHub Copilot, and Cursor.
 
 ## Repository layout
 
@@ -55,7 +55,7 @@ bash bootstrap-standards.sh
 ### What the bootstrap detects
 
 - **Stacks:** `dotnet` (`.sln`/`.slnx`/project files), Node/JS/TS (`package.json`, `tsconfig.json`, TypeScript files/dependency), `react`/`angular`/`vue` (dependencies/config files), `node` (server dependencies or non-browser Node project), `docker` (`Dockerfile`/Compose), `kubernetes` (`k8s/`, `helm/`, `Chart.yaml`, `kustomization.yaml`), `terraform` (`.tf`/`.tfvars`), `gh-actions` (`.github/workflows/*.yml`).
-- **AI adapters:** existing `.claude`/`CLAUDE.md`, `.cursor`, `GEMINI.md`/`.gemini`, `.github/copilot-instructions.md`; falls back to `codex` (`AGENTS.md`).
+- **AI adapters:** existing `.opencode`/`opencode.json`/`opencode.jsonc` (`opencode`), `.claude`/`CLAUDE.md`, `.cursor`, `GEMINI.md`/`.gemini`, `.github/copilot-instructions.md`. If none is detected, it creates `.ia/README.md` with a hand-off note for your agent to incorporate `AGENTS.md` and `docs/standards/` later.
 - **Fallback:** if no stack is detected, the script asks for a comma-separated list of stacks (or `none`). In non-interactive runs, pass `--stacks` / `-Stacks`.
 
 | Option (PowerShell / bash) | Values |
@@ -63,7 +63,7 @@ bash bootstrap-standards.sh
 | `-Path` / `--path` | Target project directory (default: current folder) |
 | `-Name` / `--name` | Project name (default: folder name) |
 | `-Stacks` / `--stacks` | Override detection; `dotnet,node,javascript,typescript,react,angular,vue,docker,kubernetes,terraform,gh-actions` or `none` |
-| `-Ai` / `--ai` | Override detection; `codex,claude,copilot,cursor,gemini` |
+| `-Ai` / `--ai` | Override detection; `codex,opencode,claude,copilot,cursor,gemini,ia` |
 | `-TaskTool` / `--task-tool` | `jira,github,linear,azure` (default `jira`) |
 | `-JiraKey` / `--jira-key` | Jira project key, e.g. `APP` |
 | `-Repo` / `--repo` | Playbook git repository (default `https://github.com/phscezario/rules.git`) |
@@ -71,6 +71,9 @@ bash bootstrap-standards.sh
 | `-PlaybookPath` / `--playbook-path` | Use a local checkout instead of fetching from GitHub |
 | `-DryRun` / `--dry-run` | Show files without writing |
 | `-Force` / `--force` | Overwrite generated files |
+| `-KeepScript` / `--keep-script` | Keep the bootstrap script after a successful run |
+
+By default the bootstrap script removes itself after a successful run (the `.bat` also removes itself and the sibling `.ps1`). It is kept on failure, on `-DryRun` / `--dry-run`, when `-KeepScript` / `--keep-script` is passed, or when running inside the playbook repository.
 
 ### Direct init from a checkout
 
@@ -91,7 +94,7 @@ If you already cloned the playbook next to the project:
 | `-Path` / `--path` | Target project directory (required) |
 | `-Name` / `--name` | Project name (default: folder name) |
 | `-Stacks` / `--stacks` | `dotnet,node,javascript,typescript,react,angular,vue,docker,kubernetes,terraform,gh-actions` |
-| `-Ai` / `--ai` | `codex,claude,copilot,cursor,gemini` (default `codex`) |
+| `-Ai` / `--ai` | `codex,opencode,claude,copilot,cursor,gemini,ia` (default `codex`) |
 | `-TaskTool` / `--task-tool` | `jira,github,linear,azure` (default `jira`) |
 | `-JiraKey` / `--jira-key` | Jira project key, e.g. `APP` |
 | `-DryRun` / `--dry-run` | Show files without writing |
@@ -100,7 +103,7 @@ If you already cloned the playbook next to the project:
 What it generates (self-contained snapshot — imported projects do not depend on the playbook at runtime):
 
 - `docs/standards/` — copy of `governance/`, `ai/`, `tooling/templates/`, plus the stack standards selected.
-- `AGENTS.md` (+ `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc` as selected).
+- `AGENTS.md` (+ `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc` as selected; `.ia/README.md` when the `ia` fallback is selected; opencode and codex use `AGENTS.md` directly).
 - `.standards.json` — playbook version, stacks, adapters, task tool.
 - `eslint.config.js`, `.prettierignore`, `prettier.config.cjs`, `stylelint.config.mjs`, `commitlint.config.cjs` for JS/TS projects.
 - `.editorconfig`, `Directory.Build.props`, `Directory.Packages.props` for .NET projects.
@@ -262,10 +265,10 @@ Config files live next to each standard (`.yamllint`, `hadolint.yaml`, `.tflint.
 
 ### AI
 
-- Entry points: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc`
+- Entry points: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc`, and the `.ia/README.md` fallback when no AI tool is detected
 - Core rules: `ai/core/` — principles, coding agent rules, code generation, code review, task execution, context management
 - Domain rules: `ai/domains/` — frontend, backend, infrastructure
-- Adapters: `ai/adapters/` — codex, claude, gemini, copilot, cursor
+- Adapters: `ai/adapters/` — codex, opencode, claude, gemini, copilot, cursor, ia fallback
 
 ## Core formatting rules
 

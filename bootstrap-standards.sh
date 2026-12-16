@@ -15,7 +15,7 @@ Options:
   --path, -p <dir>          Target project directory (default: current folder)
   --name, -n <name>         Project name (default: target folder name)
   --stacks <a,b>            Override detection (or "none"); validation runs after
-  --ai <a,b>                Override AI adapter detection (default: codex)
+  --ai <a,b>                Override AI adapter detection (fallback: ia folder)
   --task-tool <tool>        jira,github,linear,azure (default: jira)
   --jira-key <KEY>          Jira project key (e.g. PAY)
   --repo <url>              Playbook git repository (default: https://github.com/phscezario/rules.git)
@@ -23,6 +23,7 @@ Options:
   --playbook-path <dir>     Use a local playbook checkout instead of fetching
   --force, -f               Overwrite generated files that already exist
   --dry-run                 Show what would be written without writing files
+  --keep-script             Do not remove this script after a successful run
   --help, -h                Show this help
 
 Examples:
@@ -43,6 +44,7 @@ task_tool="jira"
 jira_key=""
 force=0
 dry_run=0
+keep_script=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -90,6 +92,10 @@ while [[ $# -gt 0 ]]; do
       dry_run=1
       shift
       ;;
+    --keep-script)
+      keep_script=1
+      shift
+      ;;
     --help|-h)
       usage
       exit 0
@@ -127,7 +133,7 @@ if [[ -z "${name}" ]]; then
 fi
 
 valid_stacks="dotnet node javascript typescript react angular vue docker kubernetes terraform gh-actions"
-valid_ai="codex claude copilot cursor gemini"
+valid_ai="codex opencode claude copilot cursor gemini ia"
 
 stacks_list=()
 stacks_provided=0
@@ -393,6 +399,9 @@ fi
 
 if [[ -z "${ai_arg}" ]]; then
   ai_list=()
+  if [[ -d "${target_abs}/.opencode" || -f "${target_abs}/opencode.json" || -f "${target_abs}/opencode.jsonc" ]]; then
+    ai_list+=(opencode)
+  fi
   if [[ -d "${target_abs}/.claude" || -f "${target_abs}/CLAUDE.md" ]]; then
     ai_list+=(claude)
   fi
@@ -405,8 +414,11 @@ if [[ -z "${ai_arg}" ]]; then
   if [[ -f "${target_abs}/.github/copilot-instructions.md" ]]; then
     ai_list+=(copilot)
   fi
+  if [[ -d "${target_abs}/.ia" ]]; then
+    ai_list+=(ia)
+  fi
   if [[ ${#ai_list[@]} -eq 0 ]]; then
-    ai_list=(codex)
+    ai_list=(ia)
   fi
 fi
 
@@ -480,3 +492,18 @@ if [[ ${dry_run} -eq 1 ]]; then
 fi
 
 bash "${init_script}" "${init_args[@]}"
+
+# Remove the bootstrap copy after a successful run. Keep it on dry-run, on
+# failure, when --keep-script is passed, or when running inside the playbook repo.
+script_source="${BASH_SOURCE[0]:-}"
+if [[ ${dry_run} -eq 0 && ${keep_script} -eq 0 && -n "${script_source}" && -f "${script_source}" ]]; then
+  script_path="$(cd "$(dirname "${script_source}")" && pwd)/$(basename "${script_source}")"
+  script_dir="$(dirname "${script_path}")"
+  if [[ ! -f "${script_dir}/tooling/scripts/init-project.sh" ]]; then
+    if rm -f -- "${script_path}"; then
+      echo "Removed bootstrap script: ${script_path}"
+    else
+      echo "Warning: could not remove bootstrap script: ${script_path}" >&2
+    fi
+  fi
+fi

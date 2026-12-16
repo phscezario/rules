@@ -14,7 +14,7 @@ Options:
   --path, -p <dir>          Target project directory (required)
   --name, -n <name>         Project name (default: target folder name)
   --stacks <a,b>            dotnet,node,javascript,typescript,react,angular,vue,docker,kubernetes,terraform,gh-actions
-  --ai <a,b>                codex,claude,copilot,cursor,gemini (default: codex)
+  --ai <a,b>                codex,opencode,claude,copilot,cursor,gemini,ia (default: codex)
   --task-tool <tool>        jira,github,linear,azure (default: jira)
   --jira-key <KEY>          Jira project key (e.g. PAY)
   --force, -f               Overwrite generated files that already exist
@@ -115,7 +115,7 @@ for stack in ${stack_list[@]+"${stack_list[@]}"}; do
   fi
 done
 
-valid_ai=" codex claude copilot cursor gemini "
+valid_ai=" codex opencode claude copilot cursor gemini ia "
 for agent in "${ai_list[@]}"; do
   if [[ "${valid_ai}" != *" ${agent} "* ]]; then
     echo "Error: unknown AI adapter '${agent}'." >&2
@@ -588,6 +588,28 @@ EOF
 )
   write_file ".cursor/rules/standards.mdc" "${cursor_content}"$'\n'
 fi
+
+if has_ai ia; then
+  ia_content=$(cat <<'EOF'
+# AI Integration Pending
+
+This project was bootstrapped with Personal Engineering Standards v{{VERSION}}, but no AI coding tool was detected automatically.
+
+Tell your coding agent to incorporate these instructions into its own project setup:
+
+1. Read `../AGENTS.md` and the standards under `../docs/standards/`.
+2. Follow the mandatory formatting, branch/commit/PR, task, testing, and quality rules.
+3. Reference the standards instead of duplicating them.
+4. Keep `../standards.private/` out of version control if present.
+
+You can remove the `.ia/` folder after the agent incorporates the instructions.
+EOF
+)
+  ia_content="${ia_content//'{{VERSION}}'/${VERSION}}"
+  write_file ".ia/README.md" "${ia_content}"$'\n'
+fi
+
+# codex and opencode use AGENTS.md directly (no extra file)
 
 # 7. Manifest
 generated_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
