@@ -72,21 +72,46 @@ dotnet add package Phscezario.Engineering
 - `var` only when the type is apparent from the right side; otherwise explicit type.
 - Prefer primary constructors for services with simple injection where it improves clarity; keep constructors free of logic.
 
-## Layered structure (default for business apps)
+## Hexagonal structure (MUST)
+
+One project per layer, dependencies pointing inward. Concepts: `governance/architecture/domain-driven-design.md`.
 
 ```text
 src/
-  <Product>.Domain/          # entities, value objects, domain events, invariants (no infrastructure deps)
-  <Product>.Application/     # use cases, interfaces/ports, DTOs, validation
-  <Product>.Infrastructure/  # EF Core, external clients, messaging, file system
-  <Product>.Api/             # endpoints/controllers, middleware, DI composition
+  <Product>.Domain/
+    <Aggregate>/            # entity, value objects, domain events, domain exceptions
+  <Product>.Application/
+    Abstractions/<Feature>/ # ports: IPaymentRepository, IPaymentGateway
+    Models/<Feature>/       # requests, responses, DTOs
+    Services/<Feature>/     # use cases: CapturePaymentService
+    Validators/<Feature>/   # input validation
+  <Product>.Infrastructure/
+    Persistence/            # DbContext, Configurations/, Migrations/, Repositories/
+    Integrations/<System>/  # adapters for external APIs, messaging, storage
+  <Product>.Api/
+    Endpoints/<Feature>/    # thin HTTP adapters, one class per use case or resource
+    Middleware/
+    Extensions/             # dependency injection and pipeline setup
 tests/
   <Product>.Domain.Tests/
   <Product>.Application.Tests/
   <Product>.Api.IntegrationTests/
 ```
 
-- Domain references nothing; Application references Domain; Infrastructure references Application/Domain; Api references Application/Infrastructure.
+| Project | May reference | Never contains |
+|---|---|---|
+| Domain | Nothing | EF Core, HTTP, DTOs, configuration |
+| Application | Domain | `DbContext`, `HttpClient`, `HttpContext` |
+| Infrastructure | Application, Domain | Business rules |
+| Api | Application; Infrastructure only to register dependencies | Business rules, `DbContext` in endpoints |
+
+- `Abstractions/` holds only ports implemented by Infrastructure. Do not create an interface for a service with a single implementation.
+- `Models/` holds data without behavior. Entities with rules belong to Domain, never to `Models/`.
+- Business rules live in entities and value objects; `Services/` load, call the domain, and save.
+- Every file lives in the folder for its role and feature; nothing sits loose at the project root except `Program.cs` and configuration. This applies even when the folder has a single file.
+- Create a folder only when it has a file. Namespaces follow folders.
+- Workers follow the same layers, with `Consumers/` or `Jobs/` in place of `Endpoints/`.
+- Existing projects keep equivalent names already in use (`Contracts`, `Interfaces`, `Handlers`); do not mix both in one project.
 - Do not expose EF entities from API endpoints; map to DTOs/response models.
 - Repositories only where they add value over direct `DbContext` usage (aggregate boundaries, complex query encapsulation); avoid generic `IRepository<T>` wrappers.
 

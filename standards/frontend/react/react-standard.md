@@ -29,23 +29,24 @@ The React config includes `eslint-plugin-react`, React Hooks, React refresh (whe
 - **State:** derive what can be derived; avoid redundant state and `useEffect` for derived values; keep state as close as possible to where it is used. Use `useReducer` for complex transitions.
 - **Keys:** stable domain IDs, never array indexes for reorderable lists.
 
-## Structure
+## Structure (MUST)
+
+Feature-based, as defined in `frontend/shared/feature-based-architecture.md`:
 
 ```text
 src/
-  features/<feature>/
-    components/   # UI components for the feature
-    hooks/        # React hooks
-    api/          # data access for the feature
-    types.ts      # feature types
-    index.ts      # public surface
-  components/     # shared presentational components
-  lib/            # framework-agnostic utilities
   app/            # routing, providers, layout
+  features/<feature>/
+    pages/        # routed screens
+    components/   # feature-local components
+    hooks/        # state and behavior
+    api/          # data access for the feature
+    models/       # types, DTOs, view models
+    index.ts      # public surface
+  shared/         # ui/, api/, lib/ without business rules
 ```
 
-- Feature folders by bounded context/route; shared code promoted only when reused by 2+ features.
-- Absolute imports via path alias (`@/...`); no long relative chains (`../../..`).
+- Absolute imports via path alias (`@/...`) across folders; relative imports inside the feature.
 
 ## UX and accessibility (MUST)
 

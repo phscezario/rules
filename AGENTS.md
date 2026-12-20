@@ -38,6 +38,13 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 - **C# / .NET:** 4-space indent; Allman braces; braces mandatory for `if`/`else`/loops; functions use blocks; expression-bodied members/lambdas (`=>`) are allowed only with the expression on the line after `=>` (analyzer `PHSE0001`); strings use double quotes.
 - **Infrastructure/YAML/JSON/CI/shell:** 2-space indent unless the tool requires otherwise.
 
+## Project structure
+
+- **Frontend:** feature-based. `app/`, `features/<feature>/` (`pages/`, `components/`, `hooks/`, `api/`, `models/`, `index.ts`), `shared/`. Import other features only through their `index.ts`.
+- **Backend:** hexagonal with DDD. `Domain`, `Application` (`Abstractions/`, `Models/`, `Services/`), `Infrastructure`, `Api` (`Endpoints/`). Dependencies point inward.
+- Every file lives in the folder for its role, never loose at the root of a layer, module, or feature.
+- Deviations require an ADR. Details: `standards/governance/architecture/`.
+
 ## Branch, commit, and PR prefixes
 
 - **Main branch:** always `master`, never `main`. Create new repositories with `git init -b master`.

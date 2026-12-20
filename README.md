@@ -6,7 +6,7 @@ My personal engineering playbook: principles, workflows, coding standards, linte
 
 ## Philosophy
 
-- **Universal + Hybrid.** Quality, security, and consistency rules are **MUST** for every project. Architecture and framework choices are **SHOULD** and must be justified by a real problem.
+- **Universal + Hybrid.** Quality, security, and consistency rules are **MUST** for every project. Project structure is fixed (feature-based frontend, hexagonal backend with DDD); other architecture and framework choices are **SHOULD** and must be justified by a real problem.
 - **Rules are executable.** Formatting and correctness are enforced by ESLint Stylistic, Prettier (non-JS), Stylelint, commitlint, .NET analyzers, and CI — not by memory.
 - **Hybrid public repository.** The playbook is public; the `private/` folder and `standards.private/` in projects are gitignored for local/personal overrides.
 - **AI-agnostic.** One set of rules, thin adapter files for Codex/AGENTS.md, OpenCode, Claude Code, Gemini, GitHub Copilot, and Cursor.
@@ -132,7 +132,7 @@ What it generates (self-contained snapshot — imported projects do not depend o
 
 - [javascript-standard.md](standards/frontend/javascript/javascript-standard.md) · [typescript-standard.md](standards/frontend/typescript/typescript-standard.md)
 - Frameworks: [react-standard.md](standards/frontend/react/react-standard.md), [angular-standard.md](standards/frontend/angular/angular-standard.md), [vue-standard.md](standards/frontend/vue/vue-standard.md)
-- Shared: [formatting-and-tooling.md](standards/frontend/shared/formatting-and-tooling.md)
+- Shared: [feature-based-architecture.md](standards/frontend/shared/feature-based-architecture.md), [formatting-and-tooling.md](standards/frontend/shared/formatting-and-tooling.md)
 
 ### [Backend](standards/backend/)
 
@@ -182,6 +182,13 @@ Detailed instructions (installing packages in a new project, local tarballs, hoo
 ### Infrastructure
 
 - 2-space indentation for YAML, JSON, CI, shell, and project config files unless the tool requires otherwise.
+
+## Project structure
+
+- **Frontend:** feature-based. `app/`, `features/<feature>/` (`pages/`, `components/`, `hooks/`, `api/`, `models/`, `index.ts`), `shared/`. Import other features only through their `index.ts`.
+- **Backend:** hexagonal with DDD. `Domain`, `Application` (`Abstractions/`, `Models/`, `Services/`), `Infrastructure`, `Api` (`Endpoints/`). Dependencies point inward.
+- Every file lives in the folder for its role, never loose at the root of a layer, module, or feature.
+- Deviations require an ADR. Details: `standards/governance/architecture/`.
 
 ## Local development and environments
 

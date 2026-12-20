@@ -34,6 +34,24 @@ The config uses `eslint-plugin-vue` flat recommended and configures the Vue pars
 - **Routing:** Vue Router with lazy-loaded route components; route params validated before use.
 - **Data fetching:** in composables/services (e.g., TanStack Query or fetch wrapper); components render loading/empty/error/success states.
 
+## Structure (MUST)
+
+Feature-based, as defined in `frontend/shared/feature-based-architecture.md`:
+
+```text
+src/
+  app/            # router, plugins, layout
+  features/<feature>/
+    pages/        # routed screens
+    components/   # feature-local components
+    composables/  # state and behavior
+    stores/       # Pinia stores owned by the feature
+    api/          # data access for the feature
+    models/       # types, DTOs, view models
+    index.ts      # public surface
+  shared/         # ui/, api/, lib/ without business rules
+```
+
 ## Script rules
 
 JS/TS formatting rules apply inside `<script setup>`: 2 spaces, single quotes/backticks, braces mandatory on arrow functions, `else` on a new line. In `<template>` attributes use double quotes (`class="card"`).

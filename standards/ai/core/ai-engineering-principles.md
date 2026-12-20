@@ -11,7 +11,7 @@ AI is an engineering tool, not an authority over architecture or requirements.
 5. **Evidence over assertion.** Report commands executed and their real results.
 6. **Ask instead of assuming.** Missing acceptance criteria, ambiguous domain terms, or conflicting standards must be raised.
 7. **Security by default.** Validate external input, never hardcode secrets, respect authorization boundaries.
-8. **No unnecessary complexity.** Do not introduce DDD, Clean Architecture, microservices, or patterns without a real problem that justifies them.
+8. **No unnecessary complexity.** Follow the mandatory structures (feature-based frontend, hexagonal backend with DDD); do not add microservices, CQRS, or other patterns without a real problem that justifies them.
 9. **Tests are part of the deliverable.** Every behavior change includes automated tests; every bug fix includes a regression test.
 10. **Documentation follows the change.** Update docs/ADR when behavior, contracts, or architectural decisions change.
 

@@ -27,13 +27,24 @@ export default [...base, ...typescript, ...node];
 - Use `dotenv` only in local development; production config comes from environment/secret manager. Validate config at startup (schema) and fail fast if missing.
 - Expose `dev` and `staging` scripts that run natively with the matching `.env` file; see `governance/workflows/local-development.md`.
 
-## Project structure (default)
+## Project structure (MUST)
+
+Hexagonal, one folder per module (bounded context), dependencies pointing inward. Concepts: `governance/architecture/domain-driven-design.md`.
 
 ```text
 src/
-  app.ts | server.ts         # composition root: build app, start HTTP server
+  server.ts                  # composition root: wire adapters, start HTTP server
   config/                    # validated configuration
-  modules/<module>/          # feature/bounded context (routes, service, repository, schema)
+  modules/<module>/
+    domain/                  # entities, value objects, rules; no framework imports
+    application/
+      abstractions/          # ports implemented by infrastructure
+      models/                # inputs, outputs, DTOs
+      services/              # use cases
+    infrastructure/          # repositories, external clients, messaging
+    http/
+      endpoints/             # parse, validate, call service, map response
+    index.ts                 # public surface of the module
   shared/                    # errors, logger, db client, middleware
   db/migrations/
 tests/
@@ -41,10 +52,11 @@ tests/
   integration/
 ```
 
-- Controllers/routes: parse and validate request, call service, map response. No business rules in route handlers.
-- Services: use cases/business rules; accept and return domain types.
-- Repositories: data access only; parameterized queries.
-- Keep modules decoupled; cross-module access through exported service interfaces.
+- `domain` imports nothing from other layers; `application` imports only `domain`; `infrastructure` and `http` depend on `application`.
+- No business rules in endpoints or repositories; data access uses parameterized queries.
+- Modules talk to each other only through `index.ts`.
+- Every file lives in the folder for its role; nothing sits loose at the module root except `index.ts`. This applies even when the folder has a single file.
+- Create a folder only when it has a file.
 
 ## TypeScript and validation (MUST)
 

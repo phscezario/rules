@@ -6,6 +6,7 @@ Applies to JavaScript, TypeScript, React, Angular, and Vue projects.
 
 - Follow `frontend/javascript/`, `frontend/typescript/`, and the framework folder standards.
 - Formatting: 2 spaces, semicolons, single quotes, backticks for apostrophes/interpolation, double quotes only in JSX/HTML attributes, braces always, `else` on a new line.
+- Use the feature-based structure (`frontend/shared/feature-based-architecture.md`); import other features only through their `index.ts`.
 - TypeScript strict mode; no `any`; validate external data at boundaries (API responses, storage, URL params).
 - Handle loading, empty, error, and success states explicitly.
 - Keep components small and focused; separate UI from data fetching and business rules.
