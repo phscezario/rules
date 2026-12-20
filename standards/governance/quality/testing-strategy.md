@@ -32,6 +32,17 @@ Do not use a "testing trophy" as an excuse to skip unit tests for domain rules o
 - **No disabled tests** in merged code. Flaky tests are defects and must be fixed or deleted with a linked task.
 - **Coverage is a signal, not a target:** new domain logic should be covered; do not write tautological tests to raise coverage.
 
+## Tests beyond the pyramid
+
+| Test | Use when |
+|---|---|
+| Architecture | Every layered backend: dependencies point inward |
+| Contract | An API or event has consumers in another repository |
+| Accessibility | Every web screen |
+| Load | Before the first release and when expected volume changes |
+| Property-based | Calculations and parsers with many input combinations |
+| Mutation | Occasionally, to check that tests on critical rules detect mistakes |
+
 ## Per stack
 
 ### TypeScript / Frontend

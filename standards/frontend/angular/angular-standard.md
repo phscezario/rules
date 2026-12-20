@@ -52,6 +52,8 @@ src/app/
 - Files: `user-profile.component.ts`, `user-profile.service.ts`, `user-profile.routes.ts` (kebab-case with type suffix); newer Angular style may drop suffixes, but be consistent per project.
 - Classes: `UserProfileComponent`, `UserProfileService`; selectors `app-user-profile`; directives `[appHighlight]`; pipes `appCurrency`.
 
+Accessibility and translations: `frontend/shared/accessibility-and-i18n.md`.
+
 ## Tests
 
 - Unit tests with the Angular test runner (Jest or Vitest) or Karma/Jasmine on older versions; `TestBed` for components with `provideHttpClientTesting`.

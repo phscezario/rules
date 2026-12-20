@@ -47,6 +47,17 @@ Infrastructure (EF, HTTP clients, queues, files) -------+
 - Infrastructure implements ports defined by the inner layers (adapters).
 - Do not create a repository or interface per table; create abstractions at real boundaries (persistence, external systems, time, messaging).
 
+## Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| Controller, service, repository stack called hexagonal while the domain depends on EF Core | Remove infrastructure references from Domain; implement ports in Infrastructure |
+| Confusing data flow with dependency direction | Data flows both ways; source code references point only inward |
+| Interface for every class | Interfaces only for ports |
+| Business rule in an endpoint, consumer, or SQL | Move it to an entity, value object, or `Rules/` |
+| One aggregate loading half of the database | Split it and reference other aggregates by ID |
+| Publishing events directly after saving | Outbox (`governance/architecture/data-and-messaging.md`) |
+
 ## Anemic vs. rich model
 
 - **Anemic model** is acceptable for simple CRUD with little or no behavior.

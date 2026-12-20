@@ -60,6 +60,8 @@ JS/TS formatting rules apply inside `<script setup>`: 2 spaces, single quotes/ba
 
 Use `<style scoped>`; CSS naming kebab-case (BEM or utility classes); avoid `!important`; shared tokens/variables in a central CSS file. Stylelint uses `@phscezario/stylelint-config`.
 
+Accessibility and translations: `frontend/shared/accessibility-and-i18n.md`.
+
 ## Tests
 
 Vitest + Vue Test Utils; mount components with props, assert rendered output and emitted events; mock HTTP with MSW; E2E critical flows with Playwright.

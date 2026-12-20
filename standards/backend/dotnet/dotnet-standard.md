@@ -125,6 +125,7 @@ tests/
 - When a folder grows, group it by feature: `Endpoints/Payments/`, `Services/Payments/`.
 - Add other folders only for a role not covered above, such as `Events/` in Domain, `Validators/` in Application, or `Middleware/` in Api.
 - Existing projects keep equivalent names already in use (`Contracts`, `Interfaces`, `Handlers`); do not mix both in one project.
+- An architecture test **MUST** check that Domain references no other layer and that Application does not reference Infrastructure, EF Core, or ASP.NET Core.
 - Do not expose EF entities from API endpoints; map to DTOs/response models.
 - Repositories only where they add value over direct `DbContext` usage (aggregate boundaries, complex query encapsulation); avoid generic `IRepository<T>` wrappers.
 
@@ -134,12 +135,14 @@ tests/
 - Apply migrations automatically in development and hosted staging; never at startup in production, and never from a local run against staging. Snippet: `governance/workflows/local-development.md`.
 - Queries are async with `CancellationToken`; project with `Select` for read paths; `AsNoTracking` for read-only queries; include only needed navigations to avoid N+1.
 - Use expand/contract migrations for zero-downtime/rollback safety.
+- Concurrency, outbox, and consumers: `governance/architecture/data-and-messaging.md`.
 - `DbContext` scoped per request; never shared across threads or used in background tasks without a created scope.
 
 ## ASP.NET Core APIs (MUST)
 
 - Endpoints thin: validate -> call use case -> map result. No business logic in controllers or minimal API handlers.
 - Authorization explicitly on every endpoint (`RequireAuthorization`, policies, resource checks); authentication is not authorization.
+- Follow `governance/architecture/api-design.md`.
 - Validation errors return `400` Problem Details; conflicts `409`; not found `404`; do not leak existence of resources the caller cannot access.
 - OpenAPI generated and current (Swagger/Swashbuckle or built-in OpenAPI).
 - Health checks (`/health`, `/health/ready`), structured logging with scopes/correlation IDs, no secrets in logs.

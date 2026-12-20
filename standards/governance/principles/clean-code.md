@@ -52,3 +52,19 @@ Practical standards for readable, maintainable code in any language.
 | File | ~300–400 lines | Split by responsibility/domain concept |
 | Nesting | 3 levels | Guard clauses / extract |
 | Parameters | 3 | Introduce parameter object |
+
+## Design habits
+
+- Duplicate knowledge is the problem, not similar lines. Extract when the same rule appears a third time, or at once when copies must never diverge.
+- Build what today's task needs; no options or extension points for a future guess.
+- Talk to direct collaborators only: avoid chains such as `order.customer.address.city`.
+- Replace primitives that carry rules with value objects (`Email`, `Money`).
+- Replace magic values with named constants.
+- Prefer composition to inheritance, and immutable data to shared mutable state.
+- Make invalid states impossible to represent instead of checking for them everywhere.
+
+## Changing existing code
+
+- Refactoring keeps behavior. Keep it in separate commits from behavior changes.
+- Before changing untested code, write a test that records the current behavior.
+- Replace large legacy parts gradually behind a stable interface; no full rewrite without an ADR.

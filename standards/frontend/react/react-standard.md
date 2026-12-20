@@ -62,6 +62,8 @@ src/
 - Route-level code splitting with `React.lazy`/dynamic imports.
 - Lists render with pagination/virtualization when large.
 
+Accessibility and translations: `frontend/shared/accessibility-and-i18n.md`.
+
 ## Tests
 
 Vitest + Testing Library; query by role/label/text as a user would; mock HTTP with MSW. Test behavior (rendered result, callbacks), not internal hook state. E2E critical flows with Playwright.

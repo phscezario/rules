@@ -529,6 +529,17 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 - Never point a local run to production; never run migrations or seeds against staging from a local machine.
 - Details: `docs/standards/governance/workflows/local-development.md`.
 
+## Read when the task involves
+
+| Task | Standard (under `docs/standards/`) |
+|---|---|
+| HTTP endpoint or contract | `governance/architecture/api-design.md` |
+| Database, migration, event, queue, external system | `governance/architecture/data-and-messaging.md` |
+| Personal data | `governance/principles/privacy.md` |
+| Authentication, uploads, public endpoints, money | `governance/principles/security.md`, `governance/quality/security-checklist.md` |
+| Screens | `frontend/shared/accessibility-and-i18n.md` |
+| Release, monitoring, backup, incident | `governance/quality/production-readiness.md` |
+
 ## After implementing
 
 1. Run the quality gate (lint, format check, tests, build).

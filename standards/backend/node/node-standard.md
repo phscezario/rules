@@ -76,7 +76,8 @@ tests/
 ## HTTP APIs (MUST)
 
 - Framework: Fastify (default for new APIs), Express, or NestJS when the team uses it — be consistent within a project.
-- Consistent error contract (Problem Details or `{ error: { code, message, details } }`); map domain errors to status codes centrally; never leak stack traces in production.
+- Follow `governance/architecture/api-design.md`.
+- Errors use Problem Details; map domain errors to status codes centrally; never leak stack traces in production.
 - Explicit authN/authZ on every route (policies/hooks/guards + resource ownership checks); rate limiting on public endpoints; security headers (`helmet`); strict CORS allow-list.
 - Payload size limits, timeouts on all outbound HTTP calls, request IDs/correlation in logs.
 - Endpoints versioned (`/v1/...`); OpenAPI schema kept current when applicable.
