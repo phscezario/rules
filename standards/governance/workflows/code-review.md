@@ -37,7 +37,7 @@ Review is a collaborative quality gate: the reviewer protects correctness, secur
 6. **Style:** enforced by tooling and green checks; spot-check mandatory formatting rules.
 7. **Tests:** meaningful assertions, negative cases, no sleeps, no disabled tests.
 8. **Compatibility:** API/event/schema contracts versioned; migrations reversible.
-9. **Observability:** logs, metrics, traces for new critical paths.
+9. **Observability:** new flows log their outcome as defined in `governance/quality/logging-standard.md`; metrics and traces for critical paths.
 10. **Docs:** README/ADR/OpenAPI updated with the change.
 
 ## Comment etiquette

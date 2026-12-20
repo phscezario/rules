@@ -25,6 +25,7 @@
 - [ ] Automated tests added/updated and passing
 - [ ] Lint/format/quality gate green
 - [ ] No secrets, debug code, or unrelated changes
+- [ ] New and changed flows log their outcome as structured events
 - [ ] Internal docs updated (or reason why not)
 - [ ] External docs updated (or reason why not)
 - [ ] ADR added when a decision requires it

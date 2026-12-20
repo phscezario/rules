@@ -145,7 +145,7 @@ tests/
 - Follow `governance/architecture/api-design.md`.
 - Validation errors return `400` Problem Details; conflicts `409`; not found `404`; do not leak existence of resources the caller cannot access.
 - OpenAPI generated and current (Swagger/Swashbuckle or built-in OpenAPI).
-- Health checks (`/health`, `/health/ready`), structured logging with scopes/correlation IDs, no secrets in logs.
+- Health checks (`/health`, `/health/ready`), and logs as defined in `governance/quality/logging-standard.md`: OpenTelemetry, `[LoggerMessage]` events, no interpolated messages.
 - Configuration via `IOptions<T>` bound from `appsettings.json` + environment; secrets from secret manager/Key Vault/environment — never committed.
 
 ## Environments (MUST)

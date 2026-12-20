@@ -29,6 +29,7 @@ Use this checklist for every PR touching authentication, authorization, data acc
 
 ## Data protection and logging
 
+- [ ] The client log ingest endpoint validates schema, size, and rate.
 - [ ] Logs mask tokens, passwords, personal data, and card/account identifiers.
 - [ ] Sensitive data encrypted in transit (TLS) and at rest; retention minimized.
 - [ ] Audit trail for security-relevant actions where required.

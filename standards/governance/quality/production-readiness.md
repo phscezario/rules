@@ -6,7 +6,7 @@ What a service needs before real users depend on it, and how it is kept healthy.
 
 - Structured logs, metrics, and traces share a correlation ID across services and messages. Prefer OpenTelemetry.
 - Measure latency, traffic, errors, and saturation, plus one business metric per critical flow (for example, payments captured per minute).
-- Log levels: `Error` needs someone to act, `Warning` is abnormal but handled, `Information` is a relevant business event. Log an exception once, where it is handled.
+- Log format, event names, levels, and places to log: `governance/quality/logging-standard.md`.
 - Audit relevant actions (who, what, when, tenant) separately from application logs.
 - `/health/live` says the process runs; `/health/ready` says it can take traffic. Liveness never checks external dependencies.
 

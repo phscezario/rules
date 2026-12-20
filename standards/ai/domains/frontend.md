@@ -14,6 +14,7 @@ Applies to JavaScript, TypeScript, React, Angular, and Vue projects.
 - Run ESLint (`eslint .`) and tests; do not run Prettier on JS/TS.
 - Do not add dependencies without justification (size, maintenance, security).
 - Keep the standard commands: `dev`, `staging`, `build`, `build:staging`, `build:production`; see `governance/workflows/local-development.md`.
+- Log failures and critical journeys through `shared/logging/` and the ingest endpoint (`governance/quality/logging-standard.md`); never `console.*`.
 
 ## Must not
 

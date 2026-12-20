@@ -99,7 +99,7 @@ tests/
 
 ## Logging and observability (MUST)
 
-- Structured JSON logs (`pino` or similar) with level, timestamp, request/service context, correlation ID; no `console.log` in application code.
+- Follow `governance/quality/logging-standard.md`: `pino`, structured events, trace context; no `console.*` in application code.
 - Redact tokens, cookies, authorization headers, passwords, personal data.
 - Expose health/readiness endpoints; metrics/tracing (OpenTelemetry) for critical flows when the platform provides it.
 

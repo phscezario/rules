@@ -18,6 +18,7 @@ src/                    # src/app/ in Angular
   shared/
     ui/                 # reusable components without business rules
     api/                # HTTP client, interceptors
+    logging/            # client logger; sends to the ingest endpoint
     lib/                # framework-agnostic utilities
 ```
 
