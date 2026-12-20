@@ -7,7 +7,7 @@ Applies to .NET/C# and Node backends.
 - Follow `backend/dotnet/` or `backend/node/` standards.
 - Validate all external input at the boundary; do not trust clients.
 - Enforce authorization on every endpoint/handler (authentication is not authorization).
-- Use the hexagonal structure: `Domain`, `Application` (`Abstractions/`, `Models/`, `Services/`), `Infrastructure`, `Api` (`Endpoints/`). Dependencies point inward; domain logic stays out of endpoints and infrastructure.
+- Use the hexagonal structure: `Api` (`Endpoints/`, `Models/`), `Application` (`Abstractions/`, `Services/`, `Models/`), `Domain` (`Entities/`, `ValueObjects/`, `Enums/`, `Rules/`), `Infrastructure` (`Persistence/`, `Clients/`, `Background/`), `Workers` (`Consumers/`, `Clients/`, `Endpoints/`, `Models/`). Dependencies point inward; domain logic stays out of endpoints and infrastructure.
 - Async all the way: no `.Result`, `.Wait()`, or sync-over-async.
 - Use structured logging with correlation/trace IDs; never log secrets or personal data.
 - Use parameterized queries / ORM parameter binding; never concatenate SQL.

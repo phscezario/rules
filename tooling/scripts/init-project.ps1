@@ -485,7 +485,7 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 ## Project structure
 
 - **Frontend:** feature-based. `app/`, `features/<feature>/` (`pages/`, `components/`, `hooks/`, `api/`, `models/`, `index.ts`), `shared/`. Import other features only through their `index.ts`.
-- **Backend:** hexagonal with DDD. `Domain`, `Application` (`Abstractions/`, `Models/`, `Services/`), `Infrastructure`, `Api` (`Endpoints/`). Dependencies point inward.
+- **Backend:** hexagonal with DDD. `Api` (`Endpoints/`, `Models/`), `Application` (`Abstractions/`, `Services/`, `Models/`), `Domain` (`Entities/`, `ValueObjects/`, `Enums/`, `Rules/`), `Infrastructure` (`Persistence/`, `Clients/`, `Background/`), `Workers` (`Consumers/`, `Clients/`, `Endpoints/`, `Models/`). Dependencies point inward.
 - Every file lives in the folder for its role, never loose at the root of a layer, module, or feature.
 - Deviations require an ADR. Details: `docs/standards/governance/architecture/`.
 

@@ -79,19 +79,28 @@ One project per layer, dependencies pointing inward. Concepts: `governance/archi
 ```text
 src/
   <Product>.Domain/
-    <Aggregate>/            # entity, value objects, domain events, domain exceptions
+    Entities/               # entities and aggregate roots
+    ValueObjects/
+    Enums/
+    Rules/                  # calculations, policies, automatic rules
   <Product>.Application/
-    Abstractions/<Feature>/ # ports: IPaymentRepository, IPaymentGateway
-    Models/<Feature>/       # requests, responses, DTOs
-    Services/<Feature>/     # use cases: CapturePaymentService
-    Validators/<Feature>/   # input validation
+    Abstractions/           # interfaces implemented by Infrastructure
+    Services/               # use cases
+    Models/                 # inputs and outputs of the use cases
   <Product>.Infrastructure/
-    Persistence/            # DbContext, Configurations/, Migrations/, Repositories/
-    Integrations/<System>/  # adapters for external APIs, messaging, storage
+    Persistence/            # DbContext, Configurations/
+      Repositories/
+      Migrations/
+    Clients/                # external systems: identity provider, Slack, email
+    Background/             # scheduled and recurring routines
   <Product>.Api/
-    Endpoints/<Feature>/    # thin HTTP adapters, one class per use case or resource
-    Middleware/
-    Extensions/             # dependency injection and pipeline setup
+    Endpoints/              # thin HTTP adapters
+    Models/                 # what enters and leaves through the route
+  <Product>.Workers/        # only when the product consumes messages
+    Consumers/
+    Clients/                # clients used only by the worker
+    Endpoints/              # health and operational routes
+    Models/                 # message contracts
 tests/
   <Product>.Domain.Tests/
   <Product>.Application.Tests/
@@ -103,14 +112,18 @@ tests/
 | Domain | Nothing | EF Core, HTTP, DTOs, configuration |
 | Application | Domain | `DbContext`, `HttpClient`, `HttpContext` |
 | Infrastructure | Application, Domain | Business rules |
-| Api | Application; Infrastructure only to register dependencies | Business rules, `DbContext` in endpoints |
+| Api, Workers | Application; Infrastructure only to register dependencies | Business rules, `DbContext` in endpoints or consumers |
 
 - `Abstractions/` holds only ports implemented by Infrastructure. Do not create an interface for a service with a single implementation.
-- `Models/` holds data without behavior. Entities with rules belong to Domain, never to `Models/`.
-- Business rules live in entities and value objects; `Services/` load, call the domain, and save.
+- `Models/` holds data without behavior. `Api/Models` is the HTTP contract and `Application/Models` is the use case contract; map between them, and never put an entity in either.
+- `Background/` and `Consumers/` only trigger a use case in `Services/`; they hold no business rules.
+- A client used by both Api and Workers belongs to `Infrastructure/Clients/`, not duplicated in each.
+- `Rules/` is for rules that span entities or calculate results; a rule about one entity stays inside that entity.
+- Business rules live in Domain; `Services/` load, call the domain, and save.
 - Every file lives in the folder for its role and feature; nothing sits loose at the project root except `Program.cs` and configuration. This applies even when the folder has a single file.
 - Create a folder only when it has a file. Namespaces follow folders.
-- Workers follow the same layers, with `Consumers/` or `Jobs/` in place of `Endpoints/`.
+- When a folder grows, group it by feature: `Endpoints/Payments/`, `Services/Payments/`.
+- Add other folders only for a role not covered above, such as `Events/` in Domain, `Validators/` in Application, or `Middleware/` in Api.
 - Existing projects keep equivalent names already in use (`Contracts`, `Interfaces`, `Handlers`); do not mix both in one project.
 - Do not expose EF entities from API endpoints; map to DTOs/response models.
 - Repositories only where they add value over direct `DbContext` usage (aggregate boundaries, complex query encapsulation); avoid generic `IRepository<T>` wrappers.

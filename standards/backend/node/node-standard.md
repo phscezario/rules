@@ -36,14 +36,23 @@ src/
   server.ts                  # composition root: wire adapters, start HTTP server
   config/                    # validated configuration
   modules/<module>/
-    domain/                  # entities, value objects, rules; no framework imports
+    domain/                  # no framework imports
+      entities/
+      value-objects/
+      enums/
+      rules/                 # calculations, policies, automatic rules
     application/
       abstractions/          # ports implemented by infrastructure
-      models/                # inputs, outputs, DTOs
+      models/                # inputs and outputs of the use cases
       services/              # use cases
-    infrastructure/          # repositories, external clients, messaging
+    infrastructure/
+      persistence/           # repositories
+      clients/               # external systems
+      background/            # scheduled and recurring routines
     http/
       endpoints/             # parse, validate, call service, map response
+      models/                # what enters and leaves through the route
+    consumers/               # message handlers, when the module has them
     index.ts                 # public surface of the module
   shared/                    # errors, logger, db client, middleware
   db/migrations/
@@ -52,7 +61,7 @@ tests/
   integration/
 ```
 
-- `domain` imports nothing from other layers; `application` imports only `domain`; `infrastructure` and `http` depend on `application`.
+- `domain` imports nothing from other layers; `application` imports only `domain`; `infrastructure`, `http`, and `consumers` depend on `application`.
 - No business rules in endpoints or repositories; data access uses parameterized queries.
 - Modules talk to each other only through `index.ts`.
 - Every file lives in the folder for its role; nothing sits loose at the module root except `index.ts`. This applies even when the folder has a single file.
