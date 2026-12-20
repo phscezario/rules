@@ -21,7 +21,7 @@ The config configures `angular-eslint` TypeScript recommended rules and inline t
 ## Architecture (MUST)
 
 - **Standalone components/directives/pipes by default** (Angular 17+). Do not add `NgModules` for new features.
-- **Feature-first structure**:
+- **Feature-based structure**, as defined in `frontend/shared/feature-based-architecture.md`:
 
 ```text
 src/app/
@@ -33,6 +33,7 @@ src/app/
     components/   # feature-local presentational components
     services/     # feature data access + state
     models/       # types, DTOs, view models
+    index.ts      # public surface
 ```
 
 - **Smart vs. presentational components:** pages inject services and manage state; components are `input()`/`output()` driven and side-effect free.
@@ -50,6 +51,8 @@ src/app/
 
 - Files: `user-profile.component.ts`, `user-profile.service.ts`, `user-profile.routes.ts` (kebab-case with type suffix); newer Angular style may drop suffixes, but be consistent per project.
 - Classes: `UserProfileComponent`, `UserProfileService`; selectors `app-user-profile`; directives `[appHighlight]`; pipes `appCurrency`.
+
+Accessibility and translations: `frontend/shared/accessibility-and-i18n.md`.
 
 ## Tests
 

@@ -47,3 +47,24 @@ Use this checklist for every PR touching authentication, authorization, data acc
 - [ ] Network exposure intentional (public ingress, security groups, firewall rules reviewed).
 - [ ] State files, kubeconfigs, and credentials are not in git.
 - [ ] Cloud resources tagged/owned; secrets referenced from secret stores, not plaintext YAML.
+
+## Failure handling
+
+- [ ] Failures deny access: an error in an authorization check never grants it.
+- [ ] Unexpected exceptions are handled centrally, logged, and leave no partial state.
+- [ ] Security events (failed logins, denied access, privilege changes) are logged and alerted.
+
+## Coverage of the OWASP Top 10:2025
+
+| [Category](https://owasp.org/Top10/2025/) | Covered in |
+|---|---|
+| A01 Broken Access Control | Authentication and authorization; Input and output (SSRF) |
+| A02 Security Misconfiguration | Secrets and configuration; Infrastructure |
+| A03 Software Supply Chain Failures | Dependencies and supply chain |
+| A04 Cryptographic Failures | Data protection and logging |
+| A05 Injection | Input and output |
+| A06 Insecure Design | Threat modeling in `governance/principles/security.md` |
+| A07 Authentication Failures | Authentication and authorization |
+| A08 Software or Data Integrity Failures | Dependencies and supply chain |
+| A09 Security Logging and Alerting Failures | Failure handling |
+| A10 Mishandling of Exceptional Conditions | Failure handling |

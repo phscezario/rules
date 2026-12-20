@@ -33,9 +33,20 @@ Security is a mandatory quality attribute, not a feature added later.
 ## Supply chain and CI/CD
 
 - Pin CI actions by SHA for security-critical workflows; minimal `permissions`.
+- Automate dependency updates (Dependabot or Renovate): security fixes promptly, the rest grouped weekly, always through CI.
+- Enable secret scanning with push protection. A leaked secret is rotated, not only removed from history.
 - Lock dependency versions; review new packages for maintenance and licenses.
 - Never print secrets in logs; mask them; prefer OIDC over long-lived cloud keys.
 - Build artifacts once and promote them; sign/tag releases.
+
+## Threat modeling
+
+Before building a feature that touches money, authentication, personal data, uploads, or a public endpoint, answer in the task or ADR:
+
+1. What are we building, and where does untrusted data enter?
+2. What can go wrong? Consider impersonation, tampering, denial of action, data exposure, unavailability, and privilege escalation.
+3. What will we do about each risk: mitigate, accept with an owner, or remove?
+4. Which test proves the mitigation works?
 
 ## Reporting and verification
 

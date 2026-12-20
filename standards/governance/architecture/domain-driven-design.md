@@ -1,6 +1,6 @@
 # Domain-Driven Design (Pragmatic)
 
-DDD is a set of tools for complex business domains, not a mandatory architecture. Apply strategic design always (language, boundaries); apply tactical patterns only where complexity justifies them.
+Every backend uses DDD inside a hexagonal structure. Strategic design (language, boundaries) and the layers below always apply; tactical patterns (aggregates, domain events, factories) apply where there are rules to protect.
 
 ## Strategic design
 
@@ -28,7 +28,13 @@ DDD is a set of tools for complex business domains, not a mandatory architecture
 - One transaction = one aggregate where possible; use eventual consistency and domain events across aggregates.
 - Domain objects do not depend on infrastructure (no EF attributes/HTTP types in pure domain; persistence mapping belongs to infrastructure).
 
-## Layers and boundaries
+## Layers and boundaries (MUST)
+
+Hexagonal, ports and adapters, and onion architecture describe the same rule here: the domain is the center and dependencies point inward.
+
+- **Port:** an interface the application needs, defined in `Abstractions/`.
+- **Adapter:** code that connects the outside world. Endpoints and consumers drive the application; repositories and clients are driven by it.
+- Folder names per stack: `backend/dotnet/dotnet-standard.md` and `backend/node/node-standard.md`.
 
 ```text
 Presentation (API/UI)  ->  Application (use cases)  ->  Domain (entities, VOs, rules)
@@ -41,6 +47,17 @@ Infrastructure (EF, HTTP clients, queues, files) -------+
 - Infrastructure implements ports defined by the inner layers (adapters).
 - Do not create a repository or interface per table; create abstractions at real boundaries (persistence, external systems, time, messaging).
 
+## Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| Controller, service, repository stack called hexagonal while the domain depends on EF Core | Remove infrastructure references from Domain; implement ports in Infrastructure |
+| Confusing data flow with dependency direction | Data flows both ways; source code references point only inward |
+| Interface for every class | Interfaces only for ports |
+| Business rule in an endpoint, consumer, or SQL | Move it to an entity, value object, or `Rules/` |
+| One aggregate loading half of the database | Split it and reference other aggregates by ID |
+| Publishing events directly after saving | Outbox (`governance/architecture/data-and-messaging.md`) |
+
 ## Anemic vs. rich model
 
 - **Anemic model** is acceptable for simple CRUD with little or no behavior.
@@ -52,4 +69,5 @@ Infrastructure (EF, HTTP clients, queues, files) -------+
 2. Which terms must be added/updated in the Ubiquitous Language?
 3. Which aggregate enforces each business rule/invariant?
 4. Are new contracts (API/DTO/events) explicit and backward compatible or versioned?
-5. Is the tactical pattern justified by real complexity?
+5. Is each file in the right layer, with dependencies pointing inward?
+6. Is the tactical pattern justified by real complexity?

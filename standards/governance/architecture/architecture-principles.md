@@ -1,13 +1,18 @@
 # Architecture Principles
 
-Architecture is **hybrid**: mandatory rules protect quality, security, and consistency; architectural choices are context-dependent and must be justified. Never introduce a pattern, layer, or service without a concrete problem it solves.
+Two structures are mandatory, so every project looks familiar:
+
+- **Frontend:** feature-based (`frontend/shared/feature-based-architecture.md`).
+- **Backend:** hexagonal (ports and adapters, also known as onion) with DDD (`governance/architecture/domain-driven-design.md`).
+
+Everything beyond them (CQRS, events, microservices, extra layers) is context-dependent and needs a concrete problem. Deviating from the mandatory structures requires an ADR.
 
 ## Default architecture per system size
 
 | System | Default approach |
 |---|---|
-| Small CRUD / internal tool | Modular monolith with feature folders; simple layered structure (endpoint/controller -> service -> data) |
-| Product with real business rules | Modular monolith with bounded contexts; Domain + Application + Infrastructure + Presentation in the core contexts only |
+| Small CRUD / internal tool | Modular monolith; hexagonal layers kept thin, without aggregates or domain events where there are no rules |
+| Product with real business rules | Modular monolith with bounded contexts; hexagonal layers and tactical DDD in the core contexts |
 | Large/multi-team platform | Independently deployable services per bounded context, integrated via explicit APIs/events; contracts and ownership documented |
 
 Evolution path: start modular monolith -> extract modules with clear boundaries -> extract services only for independent scaling/ownership/deployment needs.
@@ -35,8 +40,8 @@ Evolution path: start modular monolith -> extract modules with clear boundaries 
 
 | Pattern | Use when | Do not use when |
 |---|---|---|
-| Layered (Presentation/Application/Domain/Infrastructure) | Business rules exist and must be isolated | Pure CRUD prototypes |
-| Hexagonal / Ports & Adapters | Multiple I/O boundaries or you want to isolate core from infrastructure | Small apps without real boundaries |
+| Hexagonal / Ports & Adapters | Every backend (mandatory) | Disposable prototypes, scripts, libraries |
+| Feature-based | Every frontend (mandatory) | Disposable prototypes |
 | CQRS | Read/write models differ significantly in shape or load | CRUD where one model serves both |
 | Event-driven | Cross-context integration, async workflows, audit/reactions | Simple request/response flows |
 | Microservices | Independent deployment/scaling/ownership required | One team, unclear boundaries, no operational maturity |

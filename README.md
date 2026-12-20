@@ -6,7 +6,7 @@ My personal engineering playbook: principles, workflows, coding standards, linte
 
 ## Philosophy
 
-- **Universal + Hybrid.** Quality, security, and consistency rules are **MUST** for every project. Architecture and framework choices are **SHOULD** and must be justified by a real problem.
+- **Universal + Hybrid.** Quality, security, and consistency rules are **MUST** for every project. Project structure is fixed (feature-based frontend, hexagonal backend with DDD); other architecture and framework choices are **SHOULD** and must be justified by a real problem.
 - **Rules are executable.** Formatting and correctness are enforced by ESLint Stylistic, Prettier (non-JS), Stylelint, commitlint, .NET analyzers, and CI — not by memory.
 - **Hybrid public repository.** The playbook is public; the `private/` folder and `standards.private/` in projects are gitignored for local/personal overrides.
 - **AI-agnostic.** One set of rules, thin adapter files for Codex/AGENTS.md, OpenCode, Claude Code, Gemini, GitHub Copilot, and Cursor.
@@ -122,17 +122,17 @@ What it generates (self-contained snapshot — imported projects do not depend o
 
 ### [Governance](standards/governance/)
 
-- Principles: [engineering-principles.md](standards/governance/principles/engineering-principles.md), [clean-code.md](standards/governance/principles/clean-code.md), [solid.md](standards/governance/principles/solid.md), [security.md](standards/governance/principles/security.md), [performance.md](standards/governance/principles/performance.md), [documentation.md](standards/governance/principles/documentation.md)
+- Principles: [engineering-principles.md](standards/governance/principles/engineering-principles.md), [clean-code.md](standards/governance/principles/clean-code.md), [solid.md](standards/governance/principles/solid.md), [security.md](standards/governance/principles/security.md), [performance.md](standards/governance/principles/performance.md), [documentation.md](standards/governance/principles/documentation.md), [privacy.md](standards/governance/principles/privacy.md)
 - Workflows: [git-flow.md](standards/governance/workflows/git-flow.md), [branching-strategy.md](standards/governance/workflows/branching-strategy.md), [commit-conventions.md](standards/governance/workflows/commit-conventions.md), [pull-requests.md](standards/governance/workflows/pull-requests.md), [code-review.md](standards/governance/workflows/code-review.md), [release-management.md](standards/governance/workflows/release-management.md), [local-development.md](standards/governance/workflows/local-development.md)
 - Task management: [jira-task-standard.md](standards/governance/task-management/jira-task-standard.md), [jira-task-example.md](standards/governance/task-management/jira-task-example.md)
-- Architecture: [architecture-principles.md](standards/governance/architecture/architecture-principles.md), [domain-driven-design.md](standards/governance/architecture/domain-driven-design.md), [adr-process.md](standards/governance/architecture/adr-process.md)
-- Quality: [quality-gates.md](standards/governance/quality/quality-gates.md), [testing-strategy.md](standards/governance/quality/testing-strategy.md), [security-checklist.md](standards/governance/quality/security-checklist.md)
+- Architecture: [architecture-principles.md](standards/governance/architecture/architecture-principles.md), [domain-driven-design.md](standards/governance/architecture/domain-driven-design.md), [api-design.md](standards/governance/architecture/api-design.md), [data-and-messaging.md](standards/governance/architecture/data-and-messaging.md), [adr-process.md](standards/governance/architecture/adr-process.md)
+- Quality: [quality-gates.md](standards/governance/quality/quality-gates.md), [testing-strategy.md](standards/governance/quality/testing-strategy.md), [security-checklist.md](standards/governance/quality/security-checklist.md), [production-readiness.md](standards/governance/quality/production-readiness.md)
 
 ### [Frontend](standards/frontend/)
 
 - [javascript-standard.md](standards/frontend/javascript/javascript-standard.md) · [typescript-standard.md](standards/frontend/typescript/typescript-standard.md)
 - Frameworks: [react-standard.md](standards/frontend/react/react-standard.md), [angular-standard.md](standards/frontend/angular/angular-standard.md), [vue-standard.md](standards/frontend/vue/vue-standard.md)
-- Shared: [formatting-and-tooling.md](standards/frontend/shared/formatting-and-tooling.md)
+- Shared: [feature-based-architecture.md](standards/frontend/shared/feature-based-architecture.md), [accessibility-and-i18n.md](standards/frontend/shared/accessibility-and-i18n.md), [formatting-and-tooling.md](standards/frontend/shared/formatting-and-tooling.md)
 
 ### [Backend](standards/backend/)
 
@@ -157,7 +157,7 @@ Detailed instructions (installing packages in a new project, local tarballs, hoo
 - **npm config packages** (`tooling/packages/`): `@phscezario/eslint-config`, `@phscezario/prettier-config`, `@phscezario/stylelint-config`, `@phscezario/commitlint-config` — publishable and compatible with npm/pnpm/yarn/bun.
 - **NuGet package** (`tooling/dotnet/`): `Phscezario.Engineering` with the mandatory-braces/formatting global config and the `PHSE0001` expression-body analyzer + code fix.
 - **Scripts** (`tooling/scripts/`): `init-project.ps1/.sh` to import standards into a project; `pack-local.ps1/.sh` to build local npm tarballs and the NuGet package.
-- **Templates** (`tooling/templates/`): Jira task/bug, general task, bug, feature specification, ADR, pull request, and internal/external documentation templates.
+- **Templates** (`tooling/templates/`): Jira task/bug, general task, bug, feature specification, ADR, pull request, runbook, postmortem, and internal/external documentation templates.
 - **Git hooks** (`tooling/hooks/lefthook.yml`): pre-commit formatting, commit-msg commitlint, pre-push quality gate.
 - **Gitignore fragments** (`tooling/gitignore/`): `base`, `dotnet`, `infra`, `node`, `python`, and `secrets` fragments composed by `init-project`.
 
@@ -182,6 +182,13 @@ Detailed instructions (installing packages in a new project, local tarballs, hoo
 ### Infrastructure
 
 - 2-space indentation for YAML, JSON, CI, shell, and project config files unless the tool requires otherwise.
+
+## Project structure
+
+- **Frontend:** feature-based. `app/`, `features/<feature>/` (`pages/`, `components/`, `hooks/`, `api/`, `models/`, `index.ts`), `shared/`. Import other features only through their `index.ts`.
+- **Backend:** hexagonal with DDD. `Api` (`Endpoints/`, `Models/`), `Application` (`Abstractions/`, `Services/`, `Models/`), `Domain` (`Entities/`, `ValueObjects/`, `Enums/`, `Rules/`), `Infrastructure` (`Persistence/`, `Clients/`, `Background/`), `Workers` (`Consumers/`, `Clients/`, `Endpoints/`, `Models/`). Dependencies point inward.
+- Every file lives in the folder for its role, never loose at the root of a layer, module, or feature.
+- Deviations require an ADR. Details: `standards/governance/architecture/`.
 
 ## Local development and environments
 

@@ -27,13 +27,33 @@ export default [...base, ...typescript, ...node];
 - Use `dotenv` only in local development; production config comes from environment/secret manager. Validate config at startup (schema) and fail fast if missing.
 - Expose `dev` and `staging` scripts that run natively with the matching `.env` file; see `governance/workflows/local-development.md`.
 
-## Project structure (default)
+## Project structure (MUST)
+
+Hexagonal, one folder per module (bounded context), dependencies pointing inward. Concepts: `governance/architecture/domain-driven-design.md`.
 
 ```text
 src/
-  app.ts | server.ts         # composition root: build app, start HTTP server
+  server.ts                  # composition root: wire adapters, start HTTP server
   config/                    # validated configuration
-  modules/<module>/          # feature/bounded context (routes, service, repository, schema)
+  modules/<module>/
+    domain/                  # no framework imports
+      entities/
+      value-objects/
+      enums/
+      rules/                 # calculations, policies, automatic rules
+    application/
+      abstractions/          # ports implemented by infrastructure
+      models/                # inputs and outputs of the use cases
+      services/              # use cases
+    infrastructure/
+      persistence/           # repositories
+      clients/               # external systems
+      background/            # scheduled and recurring routines
+    http/
+      endpoints/             # parse, validate, call service, map response
+      models/                # what enters and leaves through the route
+    consumers/               # message handlers, when the module has them
+    index.ts                 # public surface of the module
   shared/                    # errors, logger, db client, middleware
   db/migrations/
 tests/
@@ -41,10 +61,11 @@ tests/
   integration/
 ```
 
-- Controllers/routes: parse and validate request, call service, map response. No business rules in route handlers.
-- Services: use cases/business rules; accept and return domain types.
-- Repositories: data access only; parameterized queries.
-- Keep modules decoupled; cross-module access through exported service interfaces.
+- `domain` imports nothing from other layers; `application` imports only `domain`; `infrastructure`, `http`, and `consumers` depend on `application`.
+- No business rules in endpoints or repositories; data access uses parameterized queries.
+- Modules talk to each other only through `index.ts`.
+- Every file lives in the folder for its role; nothing sits loose at the module root except `index.ts`. This applies even when the folder has a single file.
+- Create a folder only when it has a file.
 
 ## TypeScript and validation (MUST)
 
@@ -55,7 +76,8 @@ tests/
 ## HTTP APIs (MUST)
 
 - Framework: Fastify (default for new APIs), Express, or NestJS when the team uses it — be consistent within a project.
-- Consistent error contract (Problem Details or `{ error: { code, message, details } }`); map domain errors to status codes centrally; never leak stack traces in production.
+- Follow `governance/architecture/api-design.md`.
+- Errors use Problem Details; map domain errors to status codes centrally; never leak stack traces in production.
 - Explicit authN/authZ on every route (policies/hooks/guards + resource ownership checks); rate limiting on public endpoints; security headers (`helmet`); strict CORS allow-list.
 - Payload size limits, timeouts on all outbound HTTP calls, request IDs/correlation in logs.
 - Endpoints versioned (`/v1/...`); OpenAPI schema kept current when applicable.

@@ -72,21 +72,60 @@ dotnet add package Phscezario.Engineering
 - `var` only when the type is apparent from the right side; otherwise explicit type.
 - Prefer primary constructors for services with simple injection where it improves clarity; keep constructors free of logic.
 
-## Layered structure (default for business apps)
+## Hexagonal structure (MUST)
+
+One project per layer, dependencies pointing inward. Concepts: `governance/architecture/domain-driven-design.md`.
 
 ```text
 src/
-  <Product>.Domain/          # entities, value objects, domain events, invariants (no infrastructure deps)
-  <Product>.Application/     # use cases, interfaces/ports, DTOs, validation
-  <Product>.Infrastructure/  # EF Core, external clients, messaging, file system
-  <Product>.Api/             # endpoints/controllers, middleware, DI composition
+  <Product>.Domain/
+    Entities/               # entities and aggregate roots
+    ValueObjects/
+    Enums/
+    Rules/                  # calculations, policies, automatic rules
+  <Product>.Application/
+    Abstractions/           # interfaces implemented by Infrastructure
+    Services/               # use cases
+    Models/                 # inputs and outputs of the use cases
+  <Product>.Infrastructure/
+    Persistence/            # DbContext, Configurations/
+      Repositories/
+      Migrations/
+    Clients/                # external systems: identity provider, Slack, email
+    Background/             # scheduled and recurring routines
+  <Product>.Api/
+    Endpoints/              # thin HTTP adapters
+    Models/                 # what enters and leaves through the route
+  <Product>.Workers/        # only when the product consumes messages
+    Consumers/
+    Clients/                # clients used only by the worker
+    Endpoints/              # health and operational routes
+    Models/                 # message contracts
 tests/
   <Product>.Domain.Tests/
   <Product>.Application.Tests/
   <Product>.Api.IntegrationTests/
 ```
 
-- Domain references nothing; Application references Domain; Infrastructure references Application/Domain; Api references Application/Infrastructure.
+| Project | May reference | Never contains |
+|---|---|---|
+| Domain | Nothing | EF Core, HTTP, DTOs, configuration |
+| Application | Domain | `DbContext`, `HttpClient`, `HttpContext` |
+| Infrastructure | Application, Domain | Business rules |
+| Api, Workers | Application; Infrastructure only to register dependencies | Business rules, `DbContext` in endpoints or consumers |
+
+- `Abstractions/` holds only ports implemented by Infrastructure. Do not create an interface for a service with a single implementation.
+- `Models/` holds data without behavior. `Api/Models` is the HTTP contract and `Application/Models` is the use case contract; map between them, and never put an entity in either.
+- `Background/` and `Consumers/` only trigger a use case in `Services/`; they hold no business rules.
+- A client used by both Api and Workers belongs to `Infrastructure/Clients/`, not duplicated in each.
+- `Rules/` is for rules that span entities or calculate results; a rule about one entity stays inside that entity.
+- Business rules live in Domain; `Services/` load, call the domain, and save.
+- Every file lives in the folder for its role and feature; nothing sits loose at the project root except `Program.cs` and configuration. This applies even when the folder has a single file.
+- Create a folder only when it has a file. Namespaces follow folders.
+- When a folder grows, group it by feature: `Endpoints/Payments/`, `Services/Payments/`.
+- Add other folders only for a role not covered above, such as `Events/` in Domain, `Validators/` in Application, or `Middleware/` in Api.
+- Existing projects keep equivalent names already in use (`Contracts`, `Interfaces`, `Handlers`); do not mix both in one project.
+- An architecture test **MUST** check that Domain references no other layer and that Application does not reference Infrastructure, EF Core, or ASP.NET Core.
 - Do not expose EF entities from API endpoints; map to DTOs/response models.
 - Repositories only where they add value over direct `DbContext` usage (aggregate boundaries, complex query encapsulation); avoid generic `IRepository<T>` wrappers.
 
@@ -96,12 +135,14 @@ tests/
 - Apply migrations automatically in development and hosted staging; never at startup in production, and never from a local run against staging. Snippet: `governance/workflows/local-development.md`.
 - Queries are async with `CancellationToken`; project with `Select` for read paths; `AsNoTracking` for read-only queries; include only needed navigations to avoid N+1.
 - Use expand/contract migrations for zero-downtime/rollback safety.
+- Concurrency, outbox, and consumers: `governance/architecture/data-and-messaging.md`.
 - `DbContext` scoped per request; never shared across threads or used in background tasks without a created scope.
 
 ## ASP.NET Core APIs (MUST)
 
 - Endpoints thin: validate -> call use case -> map result. No business logic in controllers or minimal API handlers.
 - Authorization explicitly on every endpoint (`RequireAuthorization`, policies, resource checks); authentication is not authorization.
+- Follow `governance/architecture/api-design.md`.
 - Validation errors return `400` Problem Details; conflicts `409`; not found `404`; do not leak existence of resources the caller cannot access.
 - OpenAPI generated and current (Swagger/Swashbuckle or built-in OpenAPI).
 - Health checks (`/health`, `/health/ready`), structured logging with scopes/correlation IDs, no secrets in logs.

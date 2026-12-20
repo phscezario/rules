@@ -506,6 +506,13 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 - **C# / .NET:** 4-space indent; Allman braces; braces mandatory for `if`/`else`/loops; functions use blocks; expression-bodied members/lambdas (`=>`) only with the expression on the line after `=>` (analyzer `PHSE0001`); strings use double quotes.
 - **YAML / JSON / CI / shell:** 2-space indent unless the tool requires otherwise.
 
+## Project structure
+
+- **Frontend:** feature-based. `app/`, `features/<feature>/` (`pages/`, `components/`, `hooks/`, `api/`, `models/`, `index.ts`), `shared/`. Import other features only through their `index.ts`.
+- **Backend:** hexagonal with DDD. `Api` (`Endpoints/`, `Models/`), `Application` (`Abstractions/`, `Services/`, `Models/`), `Domain` (`Entities/`, `ValueObjects/`, `Enums/`, `Rules/`), `Infrastructure` (`Persistence/`, `Clients/`, `Background/`), `Workers` (`Consumers/`, `Clients/`, `Endpoints/`, `Models/`). Dependencies point inward.
+- Every file lives in the folder for its role, never loose at the root of a layer, module, or feature.
+- Deviations require an ADR. Details: `docs/standards/governance/architecture/`.
+
 ## Branch, commit, and PR prefixes
 
 - **Main branch:** always `master`, never `main`. Create new repositories with `git init -b master`.
@@ -521,6 +528,17 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 - **Migrations:** applied automatically in local development and hosted staging; explicit pipeline step in production.
 - Never point a local run to production; never run migrations or seeds against staging from a local machine.
 - Details: `docs/standards/governance/workflows/local-development.md`.
+
+## Read when the task involves
+
+| Task | Standard (under `docs/standards/`) |
+|---|---|
+| HTTP endpoint or contract | `governance/architecture/api-design.md` |
+| Database, migration, event, queue, external system | `governance/architecture/data-and-messaging.md` |
+| Personal data | `governance/principles/privacy.md` |
+| Authentication, uploads, public endpoints, money | `governance/principles/security.md`, `governance/quality/security-checklist.md` |
+| Screens | `frontend/shared/accessibility-and-i18n.md` |
+| Release, monitoring, backup, incident | `governance/quality/production-readiness.md` |
 
 ## After implementing
 

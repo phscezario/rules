@@ -5,7 +5,7 @@ Universal principles for every project, language, and AI tool. Rules marked **MU
 ## 1. Solve the real problem
 
 - **MUST** start from the problem, the user, and the outcome — not from a framework or pattern.
-- **MUST NOT** add abstraction, layers, microservices, or DDD ceremony without a concrete problem they solve.
+- **MUST NOT** add abstractions, layers, or microservices beyond the mandatory structures (`governance/architecture/architecture-principles.md`) without a concrete problem they solve.
 - **SHOULD** prefer the simplest design that meets today's requirements and leaves room for the next likely change.
 
 ## 2. Make it correct, then clear, then fast
