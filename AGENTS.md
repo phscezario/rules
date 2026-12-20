@@ -7,10 +7,11 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 1. Follow the defined coding standards; never invent a different style.
 2. Respect the project architecture and existing patterns.
 3. Follow Git, branch, commit, and PR conventions.
-4. Write automated tests for new functionality and bug fixes.
+4. Deliver every feature and bug fix with automated tests and documentation, internal (`docs/internal/`) and external (`docs/external/`).
 5. Never introduce unnecessary complexity.
 6. Never assume business requirements — ask when the task is ambiguous.
 7. Run linters, formatters, and tests before declaring work done.
+8. Write everything in the repository in English: docs, code, tests, commits, and PRs. Avoid code comments; when one is needed, explain why.
 
 > AI is an engineering tool, not an authority over the project's architecture. Generated code must respect the rules, justify decisions, and validate results.
 
@@ -28,7 +29,7 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 2. Verify every acceptance criterion, including failure and edge cases.
 3. Review security implications (input validation, authz, secrets, injection).
 4. Review the diff for scope creep and unnecessary changes.
-5. Update documentation/ADR when behavior or architecture changes.
+5. Update internal docs, external docs, and ADRs in the same change; state the reason when one does not apply.
 6. Reference the task key in commits (`Refs: <KEY>`).
 
 ## Core formatting rules (always enforced by tooling)
@@ -39,9 +40,18 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 
 ## Branch, commit, and PR prefixes
 
+- **Main branch:** always `master`, never `main`. Create new repositories with `git init -b master`.
 - **Branch:** `<prefix>/<KEY>-<short-title>`. Simple flow (small teams): `release/<KEY>-<short-title>` for every work branch; only `release/*` is treated as a release branch. Full Git Flow: `feat/`, `fix/`, `chore/`, `task/` for in-progress work and `release/<X.Y.Z>` for release stabilization.
 - **Commit:** mandatory prefix `feat:`, `fix:`, `chore:`, `version:`, or `breaking:` (extended: `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`, `ci:`, `revert:`) with a `Refs: <KEY>` trailer.
 - **PR title:** `<type>(<scope>): <summary> (<KEY>)` — the prefix is the first token, same as commits.
+
+## Local development and environments
+
+- **Docker:** infrastructure only (database, broker, cache, identity provider). Run applications natively; never start them with Docker locally.
+- **Web:** `npm run dev` (local), `npm run staging` (runs locally, points to staging), `build:staging`, `build:production`; `build` is an alias of `build:production`.
+- **.NET:** `appsettings.Development.json` and `appsettings.Staging.json`, switched with `dotnet run --launch-profile dev` or `dotnet run --launch-profile staging`.
+- Never point a local run to production; never run migrations or seeds against staging from a local machine.
+- Details: `standards/governance/workflows/local-development.md`.
 
 ## Reference index
 

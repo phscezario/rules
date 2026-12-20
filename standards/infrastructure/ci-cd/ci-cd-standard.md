@@ -22,7 +22,7 @@ Fail fast: run fast checks first; parallelize independent jobs; cache dependenci
 - **Reproducible installs:** `npm ci` with committed lockfile; frozen pnpm lockfile; no `npm install` in CI.
 - **Required checks** on protected branches mirror the quality gate; branch protection requires them.
 - **Deploy jobs** depend on build+test+security; use environments with protection rules/approvals for production; concurrency group to prevent overlapping deploys.
-- **Artifacts immutable:** build once, deploy the same artifact everywhere; tag images with version + digest.
+- **Artifacts immutable:** build once, deploy the same artifact everywhere; tag images with version + digest. Exception: static web apps embed configuration at build time, so `build:staging` and `build:production` produce one artifact each, from the same commit and lockfile.
 - **Timeouts and concurrency:** set `timeout-minutes` on jobs; `concurrency` groups to cancel superseded PR runs.
 - **No `continue-on-error` on quality gates.** Upload reports (test results, coverage) on failure for diagnosis.
 - **Self-hosted runners:** never on public repositories (untrusted PR code); isolate and label runners (configure labels in `actionlint.yaml`).
@@ -42,7 +42,7 @@ name: ci
 
 on:
   push:
-    branches: [main, develop]
+    branches: [master, develop]
   pull_request:
 
 permissions:

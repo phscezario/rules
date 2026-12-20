@@ -28,7 +28,7 @@ const activeUsers = users.filter((user) => {
 
 - **Spacing:** one space around operators and after keywords; spaces inside `{ }` braces on a single line (`{ id: 1 }`); no spaces inside `[ ]` or `( )` (`[1, 2]`); no padding blank lines inside blocks; trailing commas in multiline lists; arrow params always parenthesized.
 - **Line length:** soft limit 120 characters (warning). Long strings/templates/URLs are exempt.
-- **Comments:** space after `//` and `/*`; explain *why*.
+- **Comments:** space after `//` and `/*`; avoid them; when needed, explain *why*, in English.
 
 ## Language conventions (MUST)
 

@@ -25,6 +25,7 @@ export default [...base, ...typescript, ...node];
 - Commit the lockfile; CI uses `npm ci` (or `pnpm install --frozen-lockfile`).
 - Separate `dependencies`/`devDependencies`; no unused packages; review new dependencies (maintenance, license, security, transitive weight).
 - Use `dotenv` only in local development; production config comes from environment/secret manager. Validate config at startup (schema) and fail fast if missing.
+- Expose `dev` and `staging` scripts that run natively with the matching `.env` file; see `governance/workflows/local-development.md`.
 
 ## Project structure (default)
 

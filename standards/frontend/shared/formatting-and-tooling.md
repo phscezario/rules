@@ -97,6 +97,8 @@ Packages are npm-compatible (npm, pnpm, yarn, bun). Until published to npm, inst
 }
 ```
 
+Every web project also has `dev`, `staging`, `build`, `build:staging`, and `build:production`; see `governance/workflows/local-development.md`.
+
 ## Formatting cheat sheet
 
 ### JavaScript / TypeScript

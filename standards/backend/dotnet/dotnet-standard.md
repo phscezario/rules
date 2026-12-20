@@ -106,6 +106,12 @@ tests/
 - Health checks (`/health`, `/health/ready`), structured logging with scopes/correlation IDs, no secrets in logs.
 - Configuration via `IOptions<T>` bound from `appsettings.json` + environment; secrets from secret manager/Key Vault/environment — never committed.
 
+## Environments (MUST)
+
+- Every runnable project has `appsettings.Development.json` (DEV), `appsettings.Staging.json` (STG), and the `dev` and `staging` launch profiles.
+- Switch with `dotnet run --launch-profile dev` or `dotnet run --launch-profile staging`; never by editing a file.
+- Staging secrets use their own User Secrets store. Run projects natively; Docker is only for infrastructure. Details and snippets: `governance/workflows/local-development.md`.
+
 ## Tests (MUST)
 
 - xUnit; test names describe behavior and outcome (`Handle_returns_conflict_when_order_already_paid`).

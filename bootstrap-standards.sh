@@ -19,7 +19,7 @@ Options:
   --task-tool <tool>        jira,github,linear,azure (default: jira)
   --jira-key <KEY>          Jira project key (e.g. PAY)
   --repo <url>              Playbook git repository (default: https://github.com/phscezario/rules.git)
-  --ref <branch-or-tag>     Playbook ref to fetch (default: main)
+  --ref <branch-or-tag>     Playbook ref to fetch (default: master)
   --playbook-path <dir>     Use a local playbook checkout instead of fetching
   --force, -f               Overwrite generated files that already exist
   --dry-run                 Show what would be written without writing files
@@ -34,7 +34,7 @@ EOF
 }
 
 repo_url="https://github.com/phscezario/rules.git"
-ref="main"
+ref="master"
 playbook_path=""
 target=""
 name=""

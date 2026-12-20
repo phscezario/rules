@@ -4,7 +4,7 @@
 
 - Correct: satisfies the acceptance criteria and existing contracts.
 - Consistent: matches the project's conventions and the playbook standards.
-- Clear: names express domain intent; comments explain *why*, not *what*.
+- Clear: names express domain intent; avoid comments; when one is needed, explain *why*, in English.
 - Safe: input validation, authorization, no secrets, no injection paths.
 - Tested: tests cover the new behavior and relevant edge/failure cases.
 - Minimal: no speculative abstractions, no unused code, no dead configuration.

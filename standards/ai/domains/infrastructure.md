@@ -16,6 +16,7 @@ Applies to YAML, GitHub Actions, Docker, Kubernetes, Terraform, and shell script
 
 ## Must not
 
+- Run or add our applications in local Docker Compose; it is for infrastructure only.
 - Use `curl | bash` installs in Dockerfiles or CI without pinned versions/verification.
 - Use `:latest` tags, mutable remote modules, or unpinned provider versions.
 - Grant broad permissions (`write-all`, `*` IAM actions) without justification.

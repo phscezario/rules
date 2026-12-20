@@ -14,6 +14,7 @@ Applies to .NET/C# and Node backends.
 - Return consistent error contracts (problem details) without leaking stack traces.
 - Include migrations and rollback considerations for schema changes.
 - Add unit tests for domain rules and integration tests for persistence/APIs.
+- Keep `dev` and `staging` runnable locally (launch profiles in .NET, scripts in Node); see `governance/workflows/local-development.md`.
 
 ## C# essentials
 

@@ -26,7 +26,8 @@ Practical standards for readable, maintainable code in any language.
 
 ## Comments and documentation
 
-- Comments explain **why** (constraints, trade-offs, links to decisions), not what the code does.
+- Avoid comments. Rename, extract, or add a test first; comment only when the code cannot express the reason.
+- A necessary comment is short, in English, and explains **why** (constraint, trade-off, link to a decision), never what the code does.
 - Never leave `TODO` without an owner and linked task.
 - Public APIs have doc comments only when they add information beyond the signature.
 - Keep docs and code in the same change.

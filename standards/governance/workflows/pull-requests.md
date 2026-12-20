@@ -1,6 +1,6 @@
 # Pull Requests
 
-Every change reaches `main` (or `develop` in full Git Flow) through a Pull Request. Pull requests are the main quality gate and the main knowledge-sharing artifact.
+Every change reaches `master` (or `develop` in full Git Flow) through a Pull Request. Pull requests are the main quality gate and the main knowledge-sharing artifact.
 
 ## Branch
 
@@ -74,7 +74,7 @@ All checks must be green before merge:
 
 ## Merge
 
-- Squash merge into `main` (simple flow) or `develop` (full Git Flow); `release/<X.Y.Z>` → `main` uses a merge commit and receives the release tag.
+- Squash merge into `master` (simple flow) or `develop` (full Git Flow); `release/<X.Y.Z>` → `master` uses a merge commit and receives the release tag.
 - Use the PR title as the squash commit message.
 - Delete the branch after merge.
 - Move the task to Done only after merge and verification of acceptance criteria.

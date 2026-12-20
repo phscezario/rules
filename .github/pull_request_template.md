@@ -25,5 +25,7 @@
 - [ ] Automated tests added/updated and passing
 - [ ] Lint/format/quality gate green
 - [ ] No secrets, debug code, or unrelated changes
-- [ ] Documentation/ADR updated when applicable
+- [ ] Internal docs updated (or reason why not)
+- [ ] External docs updated (or reason why not)
+- [ ] ADR added when a decision requires it
 - [ ] Breaking changes documented and communicated (`breaking:` prefix)

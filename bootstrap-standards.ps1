@@ -37,7 +37,7 @@ param(
 
     [string]$Repo = 'https://github.com/phscezario/rules.git',
 
-    [string]$Ref = 'main',
+    [string]$Ref = 'master',
 
     [string]$PlaybookPath,
 

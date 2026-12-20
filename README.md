@@ -40,14 +40,14 @@ Detailed package installation, hooks, and publishing instructions live in [`tool
 
 ## Quick start — bootstrap from GitHub
 
-The bootstrap scripts fetch the playbook directly from GitHub (`https://github.com/phscezario/rules.git`, `main`), detect the project type automatically, and apply the standards. No local playbook checkout is required.
+The bootstrap scripts fetch the playbook directly from GitHub (`https://github.com/phscezario/rules.git`, `master`), detect the project type automatically, and apply the standards. No local playbook checkout is required.
 
 ### Windows (PowerShell)
 
 Place the script in the project folder (or download it there) and run it:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/phscezario/rules/master/bootstrap-standards.ps1 -OutFile bootstrap-standards.ps1
 .\bootstrap-standards.ps1
 ```
 
@@ -56,7 +56,7 @@ For a double-click experience, download both `bootstrap-standards.bat` and `boot
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phscezario/rules/main/bootstrap-standards.sh -o bootstrap-standards.sh
+curl -fsSL https://raw.githubusercontent.com/phscezario/rules/master/bootstrap-standards.sh -o bootstrap-standards.sh
 bash bootstrap-standards.sh
 ```
 
@@ -75,7 +75,7 @@ bash bootstrap-standards.sh
 | `-TaskTool` / `--task-tool` | `jira,github,linear,azure` (default `jira`) |
 | `-JiraKey` / `--jira-key` | Jira project key, e.g. `APP` |
 | `-Repo` / `--repo` | Playbook git repository (default `https://github.com/phscezario/rules.git`) |
-| `-Ref` / `--ref` | Branch or tag to fetch (default `main`) |
+| `-Ref` / `--ref` | Branch or tag to fetch (default `master`) |
 | `-PlaybookPath` / `--playbook-path` | Use a local checkout instead of fetching from GitHub |
 | `-DryRun` / `--dry-run` | Show files without writing |
 | `-Force` / `--force` | Overwrite generated files |
@@ -123,7 +123,7 @@ What it generates (self-contained snapshot — imported projects do not depend o
 ### [Governance](standards/governance/)
 
 - Principles: [engineering-principles.md](standards/governance/principles/engineering-principles.md), [clean-code.md](standards/governance/principles/clean-code.md), [solid.md](standards/governance/principles/solid.md), [security.md](standards/governance/principles/security.md), [performance.md](standards/governance/principles/performance.md), [documentation.md](standards/governance/principles/documentation.md)
-- Workflows: [git-flow.md](standards/governance/workflows/git-flow.md), [branching-strategy.md](standards/governance/workflows/branching-strategy.md), [commit-conventions.md](standards/governance/workflows/commit-conventions.md), [pull-requests.md](standards/governance/workflows/pull-requests.md), [code-review.md](standards/governance/workflows/code-review.md), [release-management.md](standards/governance/workflows/release-management.md)
+- Workflows: [git-flow.md](standards/governance/workflows/git-flow.md), [branching-strategy.md](standards/governance/workflows/branching-strategy.md), [commit-conventions.md](standards/governance/workflows/commit-conventions.md), [pull-requests.md](standards/governance/workflows/pull-requests.md), [code-review.md](standards/governance/workflows/code-review.md), [release-management.md](standards/governance/workflows/release-management.md), [local-development.md](standards/governance/workflows/local-development.md)
 - Task management: [jira-task-standard.md](standards/governance/task-management/jira-task-standard.md), [jira-task-example.md](standards/governance/task-management/jira-task-example.md)
 - Architecture: [architecture-principles.md](standards/governance/architecture/architecture-principles.md), [domain-driven-design.md](standards/governance/architecture/domain-driven-design.md), [adr-process.md](standards/governance/architecture/adr-process.md)
 - Quality: [quality-gates.md](standards/governance/quality/quality-gates.md), [testing-strategy.md](standards/governance/quality/testing-strategy.md), [security-checklist.md](standards/governance/quality/security-checklist.md)
@@ -157,7 +157,7 @@ Detailed instructions (installing packages in a new project, local tarballs, hoo
 - **npm config packages** (`tooling/packages/`): `@phscezario/eslint-config`, `@phscezario/prettier-config`, `@phscezario/stylelint-config`, `@phscezario/commitlint-config` — publishable and compatible with npm/pnpm/yarn/bun.
 - **NuGet package** (`tooling/dotnet/`): `Phscezario.Engineering` with the mandatory-braces/formatting global config and the `PHSE0001` expression-body analyzer + code fix.
 - **Scripts** (`tooling/scripts/`): `init-project.ps1/.sh` to import standards into a project; `pack-local.ps1/.sh` to build local npm tarballs and the NuGet package.
-- **Templates** (`tooling/templates/`): Jira task/bug, general task, bug, feature specification, ADR, and pull request templates.
+- **Templates** (`tooling/templates/`): Jira task/bug, general task, bug, feature specification, ADR, pull request, and internal/external documentation templates.
 - **Git hooks** (`tooling/hooks/lefthook.yml`): pre-commit formatting, commit-msg commitlint, pre-push quality gate.
 - **Gitignore fragments** (`tooling/gitignore/`): `base`, `dotnet`, `infra`, `node`, `python`, and `secrets` fragments composed by `init-project`.
 
@@ -183,11 +183,20 @@ Detailed instructions (installing packages in a new project, local tarballs, hoo
 
 - 2-space indentation for YAML, JSON, CI, shell, and project config files unless the tool requires otherwise.
 
+## Local development and environments
+
+- **Docker:** infrastructure only (database, broker, cache, identity provider). Run applications natively; never start them with Docker locally.
+- **Web:** `npm run dev` (local), `npm run staging` (runs locally, points to staging), `build:staging`, `build:production`; `build` is an alias of `build:production`.
+- **.NET:** `appsettings.Development.json` and `appsettings.Staging.json`, switched with `dotnet run --launch-profile dev` or `dotnet run --launch-profile staging`.
+- Never point a local run to production; never run migrations or seeds against staging from a local machine.
+- Details: `standards/governance/workflows/local-development.md`.
+
 ## Task, branch, and commit conventions
 
 - Jira summary: `[<ProjectName>] - <Imperative, specific title>`.
 - Jira description: DDD fields (Context/Bounded Context, Problem, Objective, Ubiquitous Language, Aggregates/Entities/VOs, Business Rules, Acceptance Criteria, Technical Considerations, Out of Scope, Dependencies & Risks, Definition of Done).
 - Estimation: Fibonacci `1, 2, 3, 5, 8, 13, 21`; **8+ points must be split**. 8 is a hard ceiling allowed only as an approved, justified exception; `13+` is never accepted. Spikes are timeboxed and unestimated.
+- Main branch: always `master`, never `main`. Create new repositories with `git init -b master`.
 - Branch: `<prefix>/<KEY>-<short-kebab-title>`. Simple flow (small teams): `release/<KEY>-<short-title>` for every work branch; only `release/*` is treated as a release branch. Full Git Flow: `feat/`, `fix/`, `chore/`, `task/` for in-progress work and `release/<X.Y.Z>` for stabilization.
 - Commit: mandatory prefix `feat:`, `fix:`, `chore:`, `version:`, or `breaking:` (extended: `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`, `ci:`, `revert:`) with a `Refs: <KEY>` trailer; commitlint enforced.
 - PR title: `<type>(<scope>): <summary> (<KEY>)` — prefix first, same as commits (e.g. `feat(payments): prevent duplicate capture on retry (PAY-123)`); validated by commitlint.

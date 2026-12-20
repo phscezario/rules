@@ -30,11 +30,15 @@ CSS/HTML/JSON/Markdown/YAML formatting: Prettier (`prettier --check .`), with JS
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run build:production",
+    "build:staging": "tsc --noEmit && vite build --mode staging",
+    "build:production": "tsc --noEmit && vite build --mode production",
     "quality": "npm run lint && npm run format:check && npm run test && npm run build"
   }
 }
 ```
+
+Web projects also expose `dev` and `staging`; see `governance/workflows/local-development.md`.
 
 ## Rules
 
@@ -49,4 +53,4 @@ CSS/HTML/JSON/Markdown/YAML formatting: Prettier (`prettier --check .`), with JS
 
 - Acceptance criteria verified against the task (with evidence in the PR).
 - Code review by another person, covering correctness, security, and design.
-- Documentation/ADR updates when behavior or architecture changes.
+- Internal and external documentation, plus ADR updates when behavior or architecture changes.

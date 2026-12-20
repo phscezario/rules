@@ -21,6 +21,7 @@ Default workflow for any coding agent working on a task.
 - Open the PR with the same prefix at the start of the title: `<type>(<scope>): <summary> (<KEY>)`.
 - Follow the domain rules and code generation guidance.
 - Add/update tests alongside the code.
+- Update internal and external docs in the same change (`governance/principles/documentation.md`).
 
 ## 4. Validate
 

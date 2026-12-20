@@ -1,6 +1,6 @@
 # Testing Strategy
 
-Tests are part of every deliverable. Every behavior change includes tests; every bug fix starts with a failing test that reproduces the defect.
+Tests are part of every deliverable. Every behavior change includes tests; every bug fix starts with a failing test that reproduces the defect. A feature without tests and documentation is not done; neither is left for a later task.
 
 ## Test pyramid (default)
 

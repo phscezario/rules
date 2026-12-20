@@ -76,7 +76,7 @@ A capture request retried with the same idempotency key produces exactly one cha
 
 ## Definition of Done
 
-- [ ] Implementation complete and merged into the target branch (`main` or `develop`)
+- [ ] Implementation complete and merged into the target branch (`master` or `develop`)
 - [ ] All Acceptance Criteria verified
 - [ ] Unit and integration tests added and passing
 - [ ] Quality gate green (`lint`, `format`, `test`)

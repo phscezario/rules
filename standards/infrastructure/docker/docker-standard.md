@@ -57,7 +57,8 @@ ENTRYPOINT ["dotnet", "Payments.Api.dll"]
 
 ## Docker Compose (local development)
 
-- Use Compose for local dependencies (database, broker, cache); commit `compose.yaml` with pinned image versions and named volumes.
+- **MUST** contain infrastructure only (database, broker, cache, identity provider). Applications run natively, never in local Compose; see `governance/workflows/local-development.md`.
+- Commit `compose.yaml` with pinned image versions and named volumes.
 - No production secrets; use `.env` (gitignored) with `.env.example` documented.
 - Healthchecks on dependencies and `depends_on: condition: service_healthy` where supported.
 
