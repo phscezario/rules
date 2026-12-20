@@ -494,6 +494,7 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 - **Docker:** infrastructure only (database, broker, cache, identity provider). Run applications natively; never start them with Docker locally.
 - **Web:** `npm run dev` (local), `npm run staging` (runs locally, points to staging), `build:staging`, `build:production`; `build` is an alias of `build:production`.
 - **.NET:** `appsettings.Development.json` and `appsettings.Staging.json`, switched with `dotnet run --launch-profile dev` or `dotnet run --launch-profile staging`.
+- **Migrations:** applied automatically in local development and hosted staging; explicit pipeline step in production.
 - Never point a local run to production; never run migrations or seeds against staging from a local machine.
 - Details: `docs/standards/governance/workflows/local-development.md`.
 

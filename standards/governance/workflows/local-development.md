@@ -170,9 +170,48 @@ dotnet user-secrets set "ConnectionStrings:Default" "<value>" --id payments-api-
 
 When a task regularly needs several services, **SHOULD** add one entry point instead of many terminals: a .NET Aspire AppHost (runs projects natively and infrastructure in containers) or a script in `scripts/`. It follows the same rule: applications native, infrastructure in Docker.
 
+## Automatic migrations (MUST)
+
+| Run | Migrations |
+|---|---|
+| Local, development | Applied automatically at startup |
+| Hosted staging | Applied automatically on deploy or startup |
+| Local against staging | Never applied |
+| Production | Explicit, reviewed pipeline step; never at application startup |
+
+- A local run against staging does not migrate because an unmerged branch would change the database everyone shares.
+- A failed migration stops the startup; the application never runs on an outdated schema.
+- Migrations are committed, and generated ones are reviewed before merge. Automatic means applied, not created.
+- Only one service owns and migrates each database.
+
+.NET with EF Core, before `app.Run()`:
+
+```csharp
+var isLocalRun = app.Configuration.GetValue<bool>("LocalRun");
+var isHostedStaging = app.Environment.IsStaging() && !isLocalRun;
+
+if (app.Environment.IsDevelopment() || isHostedStaging)
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    var database = scope.ServiceProvider.GetRequiredService<PaymentsDbContext>().Database;
+    await database.MigrateAsync();
+}
+```
+
+Node: npm runs `predev` before `dev`, so local development migrates and `staging` does not. Hosted staging runs `db:migrate` in the deploy step.
+
+```json
+{
+  "scripts": {
+    "db:migrate": "<migration tool command>",
+    "predev": "npm run db:migrate"
+  }
+}
+```
+
 ## Safety when pointing to staging (MUST)
 
-- Staging is shared. When `LocalRun` is on and the environment is staging, do not run migrations, seeds, or resets. Staging migrations go through the pipeline.
+- Staging is shared. When `LocalRun` is on and the environment is staging, do not run migrations, seeds, or resets. Hosted staging applies its own migrations (see Automatic migrations).
 - Keep queue consumers and scheduled jobs off by default; a local consumer takes messages from the hosted one.
 - Log the environment name and target hosts (never credentials) at startup.
 - Use personal, least-privilege staging credentials.
@@ -184,5 +223,6 @@ When a task regularly needs several services, **SHOULD** add one entry point ins
 - [ ] `dev` and `staging` work from a clean clone by following the README
 - [ ] Web: the five standard commands exist
 - [ ] .NET: `appsettings.Development.json`, `appsettings.Staging.json`, and both launch profiles exist
+- [ ] Migrations run automatically in development and hosted staging, and not in a local run against staging
 - [ ] Example environment files are current, and no secret is committed
 - [ ] README lists ports, commands, and the infrastructure each application needs

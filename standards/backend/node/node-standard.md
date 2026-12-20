@@ -64,6 +64,7 @@ tests/
 
 - Parameterized queries/ORM binding only; never concatenate SQL or execute shell commands with input.
 - Migrations committed and reviewed; no schema sync in production (`synchronize: false`).
+- Apply migrations automatically in development (`predev`) and hosted staging (deploy step); explicit pipeline step in production. See `governance/workflows/local-development.md`.
 - Connection pool configured; transactions scoped to the use case; avoid N+1 queries (ORM eager loading/dataloader/joins).
 - Store secrets hashed (argon2/bcrypt); never log sensitive fields.
 

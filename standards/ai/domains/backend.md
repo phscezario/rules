@@ -13,6 +13,7 @@ Applies to .NET/C# and Node backends.
 - Use parameterized queries / ORM parameter binding; never concatenate SQL.
 - Return consistent error contracts (problem details) without leaking stack traces.
 - Include migrations and rollback considerations for schema changes.
+- Keep migrations automatic in development and hosted staging, and explicit in production.
 - Add unit tests for domain rules and integration tests for persistence/APIs.
 - Keep `dev` and `staging` runnable locally (launch profiles in .NET, scripts in Node); see `governance/workflows/local-development.md`.
 

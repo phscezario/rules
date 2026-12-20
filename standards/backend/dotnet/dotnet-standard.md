@@ -93,6 +93,7 @@ tests/
 ## EF Core (MUST)
 
 - Migrations committed; never `EnsureCreated` in production; review generated migrations before applying.
+- Apply migrations automatically in development and hosted staging; never at startup in production, and never from a local run against staging. Snippet: `governance/workflows/local-development.md`.
 - Queries are async with `CancellationToken`; project with `Select` for read paths; `AsNoTracking` for read-only queries; include only needed navigations to avoid N+1.
 - Use expand/contract migrations for zero-downtime/rollback safety.
 - `DbContext` scoped per request; never shared across threads or used in background tasks without a created scope.
