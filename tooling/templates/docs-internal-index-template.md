@@ -19,7 +19,8 @@
 | 03 | Domain and contracts | Entities, invariants, links to the API reference | `<ready/pending>` |
 | 04 | Security | Roles, isolation, secrets, personal data, accepted risks | `<ready/pending>` |
 | 05 | Environments and access | Running in dev and against staging, ports, seeds | `<ready/pending>` |
-| 06 | Troubleshooting | Symptom, cause, action | `<ready/pending>` |
+| 06 | Event catalog | Log events: name, level, meaning, attributes, alert | `<ready/pending>` |
+| 07 | Troubleshooting | Symptom, cause, action | `<ready/pending>` |
 
 ## What lives elsewhere
 

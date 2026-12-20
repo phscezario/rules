@@ -9,7 +9,7 @@ Applies to .NET/C# and Node backends.
 - Enforce authorization on every endpoint/handler (authentication is not authorization).
 - Use the hexagonal structure: `Api` (`Endpoints/`, `Models/`), `Application` (`Abstractions/`, `Services/`, `Models/`), `Domain` (`Entities/`, `ValueObjects/`, `Enums/`, `Rules/`), `Infrastructure` (`Persistence/`, `Clients/`, `Background/`), `Workers` (`Consumers/`, `Clients/`, `Endpoints/`, `Models/`). Dependencies point inward; domain logic stays out of endpoints and infrastructure.
 - Async all the way: no `.Result`, `.Wait()`, or sync-over-async.
-- Use structured logging with correlation/trace IDs; never log secrets or personal data.
+- Log the outcome of every use case, external call, consumer, and routine as a structured event (`governance/quality/logging-standard.md`); never log secrets or personal data.
 - Use parameterized queries / ORM parameter binding; never concatenate SQL.
 - Return consistent error contracts (problem details) without leaking stack traces.
 - Include migrations and rollback considerations for schema changes.

@@ -511,6 +511,7 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 |---|---|
 | HTTP endpoint or contract | `governance/architecture/api-design.md` |
 | Database, migration, event, queue, external system | `governance/architecture/data-and-messaging.md` |
+| Any new or changed flow (what and how to log) | `governance/quality/logging-standard.md` |
 | Personal data | `governance/principles/privacy.md` |
 | Authentication, uploads, public endpoints, money | `governance/principles/security.md`, `governance/quality/security-checklist.md` |
 | Screens | `frontend/shared/accessibility-and-i18n.md` |
