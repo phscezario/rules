@@ -33,3 +33,7 @@ dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
 
 # Note: expression-bodied members and lambdas must place the body on the line after '=>'.
 # This is enforced by analyzer PHSE0001 shipped in the Phscezario.Engineering NuGet package.
+
+# XML documentation: generated EF Core migrations are exempt
+[**/Migrations/*.cs]
+dotnet_diagnostic.CS1591.severity = none

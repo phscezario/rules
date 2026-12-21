@@ -61,6 +61,37 @@ Install the standards package per project:
 dotnet add package Phscezario.Engineering
 ```
 
+## XML documentation (MUST)
+
+Every public or protected type and member has an XML documentation comment (`///`). The build enforces it: `GenerateDocumentationFile` with `CS1591`, `CS1572`, `CS1573`, and `CS1574` as errors, configured by `Directory.Build.props` and `Phscezario.Engineering`.
+
+```csharp
+/// <summary>
+/// Captures an authorized payment, charging the customer.
+/// </summary>
+/// <param name="paymentId">Identifier of the authorized payment.</param>
+/// <param name="cancellationToken">Cancels the call to the payment provider.</param>
+/// <returns>The captured payment.</returns>
+/// <exception cref="PaymentAlreadyCapturedException">The payment was captured earlier.</exception>
+public async Task<CapturedPayment> CaptureAsync(Guid paymentId, CancellationToken cancellationToken)
+```
+
+| Tag | When |
+|---|---|
+| `<summary>` | Always: what it is or does, in business terms |
+| `<param>`, `<typeparam>` | Every parameter and type parameter |
+| `<returns>` | Every non-void method, including what an empty or `null` result means |
+| `<exception>` | Exceptions the caller is expected to handle |
+| `<inheritdoc />` | Interface implementations and overrides that do not change the contract |
+| `<remarks>`, `<example>` | Rules, units, side effects, or usage that are not obvious |
+
+- English, full sentences ending with a period, written for someone who has not read the implementation.
+- Explain meaning, rules, units, and limits; never restate the name. `Gets or sets the amount.` is not documentation; `Amount in the payment currency, with two decimal places.` is.
+- Reference types with `<see cref="..." />` so renames are checked by the compiler.
+- Update the documentation in the same change as the behavior.
+- Endpoint documentation also feeds the OpenAPI document (`Microsoft.AspNetCore.OpenApi`).
+- Exempt: projects whose name ends with `Tests`, EF Core migrations (`[**/Migrations/*.cs]` in `.editorconfig`), and generated code. `internal` and `private` members follow the comment rule in `governance/principles/clean-code.md`.
+
 ## C# conventions (MUST)
 
 - **Async all the way:** `async`/`await`; no `.Result`, `.Wait()`, `.GetAwaiter().GetResult()`. Accept and pass `CancellationToken` on cancellable operations. Use `ConfigureAwait(false)` in libraries.

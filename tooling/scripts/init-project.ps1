@@ -479,7 +479,7 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 ## Core formatting rules
 
 - **JavaScript / TypeScript:** 2-space indent; semicolons always; single quotes; backticks for strings with apostrophes or interpolation; double quotes only in JSX/HTML attributes and JSON; braces mandatory for all control flow and arrow functions; `else` / `else if` on a new line - never `} else {`.
-- **C# / .NET:** 4-space indent; Allman braces; braces mandatory for `if`/`else`/loops; functions use blocks; expression-bodied members/lambdas (`=>`) only with the expression on the line after `=>` (analyzer `PHSE0001`); strings use double quotes.
+- **C# / .NET:** 4-space indent; Allman braces; braces mandatory for `if`/`else`/loops; functions use blocks; expression-bodied members/lambdas (`=>`) only with the expression on the line after `=>` (analyzer `PHSE0001`); strings use double quotes; XML documentation (`///`) mandatory on every public type and member.
 - **YAML / JSON / CI / shell:** 2-space indent unless the tool requires otherwise.
 
 ## Project structure

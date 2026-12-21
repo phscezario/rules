@@ -23,6 +23,7 @@
 
 - 4-space indentation; Allman braces; braces always for control flow.
 - Expression-bodied members/lambdas: expression on the line after `=>`; otherwise use blocks.
+- XML documentation (`///`) on every public type and member: `<summary>`, `<param>`, `<returns>`, and `<exception>` that explain meaning and rules; `<inheritdoc />` on implementations.
 - Async methods end with `Async` and accept `CancellationToken` when cancellable.
 - DTOs at boundaries, domain types inside; do not leak EF entities from APIs.
 - Nullable reference types enabled; warnings treated as errors.

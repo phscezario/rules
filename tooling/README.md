@@ -79,7 +79,7 @@ npm install --save-dev eslint typescript prettier stylelint @commitlint/cli \
 `Phscezario.Engineering` (`tooling/dotnet/`):
 
 - `buildTransitive/Phscezario.Engineering.props` enables `EnforceCodeStyleInBuild`, `AnalysisLevel latest-recommended`, and registers a global analyzer config.
-- `content/engineering.globalconfig` sets `IDE0011` (mandatory braces) and `IDE0055` (formatting) to errors and nullable warnings to errors.
+- `content/engineering.globalconfig` sets `IDE0011` (mandatory braces) and `IDE0055` (formatting) to errors, nullable warnings to errors, and missing XML documentation on public members (`CS1591`) to errors. The `buildTransitive` props generate the documentation file except in projects whose name ends with `Tests`.
 - Roslyn analyzer `PHSE0001`: expression-bodied members/lambdas (`=>`) must place the expression on the line after the arrow, with a code fix. Switch expression arms and block bodies are not affected.
 
 Pack once from this repository:
@@ -138,5 +138,5 @@ npm publish --workspace @phscezario/commitlint-config --access public
 
 # NuGet package
 dotnet pack tooling/dotnet/Phscezario.Engineering/Phscezario.Engineering.csproj -c Release -o artifacts
-dotnet nuget push artifacts/Phscezario.Engineering.1.0.0.nupkg --source https://api.nuget.org/v3/index.json --api-key <NUGET_API_KEY>
+dotnet nuget push artifacts/Phscezario.Engineering.1.1.0.nupkg --source https://api.nuget.org/v3/index.json --api-key <NUGET_API_KEY>
 ```

@@ -178,6 +178,7 @@ Detailed instructions (installing packages in a new project, local tarballs, hoo
 - Functions use blocks, except expression-bodied (`=>`) single expressions with the expression on the line after `=>` (`PHSE0001`).
 - Double-quoted strings.
 - Nullable reference types enabled; warnings as errors.
+- XML documentation (`///`) mandatory on every public type and member (`CS1591` error); test projects and migrations are exempt.
 
 ### Infrastructure
 

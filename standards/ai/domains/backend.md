@@ -21,6 +21,7 @@ Applies to .NET/C# and Node backends.
 
 - 4 spaces, Allman braces, braces mandatory; expression body (`=>`) with expression on the next line.
 - Nullable reference types enabled; warnings as errors.
+- XML documentation (`///`) mandatory on every public type and member.
 - DTOs at the API boundary; do not expose EF entities.
 - `CancellationToken` on async operations that support cancellation.
 
