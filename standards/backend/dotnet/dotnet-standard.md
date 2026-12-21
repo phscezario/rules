@@ -90,6 +90,57 @@ public async Task<CapturedPayment> CaptureAsync(Guid paymentId, CancellationToke
 - Reference types with `<see cref="..." />` so renames are checked by the compiler.
 - Update the documentation in the same change as the behavior.
 - Endpoint documentation also feeds the OpenAPI document (`Microsoft.AspNetCore.OpenApi`).
+
+### Endpoints and abstractions (MUST)
+
+These two are the contracts other people read: endpoints for API consumers, abstractions for whoever implements or calls a port. The compiler checks only public members, so both must be public:
+
+- Endpoints live in a `public static` class in `Endpoints/`, with one named method per route. Map routes with method groups (`app.MapPost("/v1/payments/{id}/capture", PaymentEndpoints.CaptureAsync);`), never inline lambdas: a lambda cannot carry documentation, and its route reaches OpenAPI without any description.
+- Request and response models in `Api/Models/` are public and document every property; the text becomes the OpenAPI schema description.
+- Interfaces in `Abstractions/` are public and document the contract every implementation must honor: what it guarantees, what `null` or an empty result means, and which exceptions it throws.
+
+The architecture test fails when an endpoint or abstraction is not public. Anchor each assembly on a type that is always public, such as an endpoint class or a service:
+
+```csharp
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Xunit;
+
+namespace Payments.Architecture.Tests;
+
+public sealed class ArchitectureTests
+{
+    private static readonly Assembly[] ProductAssemblies =
+    [
+        typeof(PaymentEndpoints).Assembly,
+        typeof(CapturePaymentService).Assembly,
+    ];
+
+    [Fact]
+    public void Endpoints_and_abstractions_are_public()
+    {
+        var hiddenTypes = ProductAssemblies
+            .SelectMany(assembly => assembly.GetTypes())
+            .Where(type => IsEndpointOrAbstraction(type) && !type.IsPublic && !type.IsNested)
+            .Where(type => !type.IsDefined(typeof(CompilerGeneratedAttribute)))
+            .Select(type => type.FullName)
+            .ToList();
+
+        Assert.Empty(hiddenTypes);
+    }
+
+    private static bool IsEndpointOrAbstraction(Type type)
+    {
+        var typeNamespace = type.Namespace ?? string.Empty;
+
+        return typeNamespace.Contains(".Endpoints", StringComparison.Ordinal)
+            || typeNamespace.Contains(".Abstractions", StringComparison.Ordinal);
+    }
+}
+```
+
+The compiler does not report a member that has `<param>` or `<returns>` but no `<summary>`; review catches it.
+
 - Exempt: projects whose name ends with `Tests`, EF Core migrations (`[**/Migrations/*.cs]` in `.editorconfig`), and generated code. `internal` and `private` members follow the comment rule in `governance/principles/clean-code.md`.
 
 ## C# conventions (MUST)
@@ -156,7 +207,7 @@ tests/
 - When a folder grows, group it by feature: `Endpoints/Payments/`, `Services/Payments/`.
 - Add other folders only for a role not covered above, such as `Events/` in Domain, `Validators/` in Application, or `Middleware/` in Api.
 - Existing projects keep equivalent names already in use (`Contracts`, `Interfaces`, `Handlers`); do not mix both in one project.
-- An architecture test **MUST** check that Domain references no other layer and that Application does not reference Infrastructure, EF Core, or ASP.NET Core.
+- An architecture test **MUST** check that Domain references no other layer, that Application does not reference Infrastructure, EF Core, or ASP.NET Core, and that endpoints and abstractions are public (see XML documentation).
 - Do not expose EF entities from API endpoints; map to DTOs/response models.
 - Repositories only where they add value over direct `DbContext` usage (aggregate boundaries, complex query encapsulation); avoid generic `IRepository<T>` wrappers.
 
