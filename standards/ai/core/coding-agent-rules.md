@@ -24,10 +24,14 @@
 - Run the narrowest useful test command during development, and the full quality gate before finishing.
 - If a tool is unavailable, say so explicitly instead of pretending it ran.
 
+## Git operations
+
+Never run a git command that changes the repository, index, working tree, or remote without a direct order from the user for that action. This covers `commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `cherry-pick`, `checkout`/`switch`, `branch`, `tag`, `stash`, `reset`, `restore`, `clean`, `add`/`rm`/`mv`, and opening or merging pull requests. The user reviews all code before it enters git, so leave changes in the working tree for review. Read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed. Approval for one action does not extend to later ones.
+
 ## Forbidden shortcuts
 
 - `--no-verify` on commits or hooks bypassing checks.
 - Adding lint-disable comments, `any`, `!` non-null assertions, or analyzer suppressions to silence errors instead of fixing them.
 - Commenting out failing tests or skipping tests.
-- Rewriting git history or pushing to shared branches without instruction.
+- Committing, pushing, pulling, rewriting history, or any other state-changing git command without a direct order (see Git operations).
 - Editing generated files by hand when a generator exists.

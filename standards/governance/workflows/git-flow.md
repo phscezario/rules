@@ -2,6 +2,8 @@
 
 Branch model and lifecycle rules for projects using the playbook. Two profiles are supported — pick one per repository and document it in the README.
 
+AI agents never run state-changing git commands (commit, push, pull, merge, rebase, branch, PR, and similar) without a direct order from the user; see `ai/core/coding-agent-rules.md`, Git operations.
+
 ## Profiles
 
 ### Simple flow (default for small teams and personal projects)

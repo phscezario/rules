@@ -12,6 +12,7 @@ This project follows the **Personal Engineering Standards** playbook (v1.0.0).
 6. Never assume business requirements — ask when the task is ambiguous.
 7. Run linters, formatters, and tests before declaring work done.
 8. Write everything in the repository in English: docs, code, tests, commits, and PRs. Avoid code comments; when one is needed, explain why.
+9. Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; the user reviews all code first. Read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 
 > AI is an engineering tool, not an authority over the project's architecture. Generated code must respect the rules, justify decisions, and validate results.
 
