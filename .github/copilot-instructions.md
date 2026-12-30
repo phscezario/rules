@@ -18,3 +18,4 @@ Mandatory rules for generated code:
 - Branches start with `release/` (simple flow; only `release/*` is a release branch) or `feat/`, `fix/`, `chore/`, `task/` (full Git Flow).
 - Commits and PR titles start with a mandatory prefix: `feat:`, `fix:`, `chore:`, `version:`, or `breaking:`; include a `Refs: <TASK-KEY>` trailer.
 - Run the project quality gate before finishing; do not claim checks that were not run.
+- Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.

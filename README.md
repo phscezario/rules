@@ -146,6 +146,7 @@ What it generates (self-contained snapshot — imported projects do not depend o
 ### [AI](standards/ai/)
 
 - Entry points at the root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/standards.mdc`, and the `.ia/README.md` fallback when no AI tool is detected
+- Agents never run state-changing git commands (commit, push, pull, merge, rebase, ...) without a direct order from the user; all code is reviewed before it enters git
 - Core rules: `standards/ai/core/` — principles, coding agent rules, code generation, code review, task execution, context management
 - Domain rules: `standards/ai/domains/` — frontend, backend, infrastructure
 - Adapters: `standards/ai/adapters/` — codex, opencode, claude, gemini, copilot, cursor, ia fallback

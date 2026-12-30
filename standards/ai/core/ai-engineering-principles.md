@@ -22,5 +22,5 @@ The agent must not:
 - invent business rules or silently change acceptance criteria;
 - disable lint rules, skip tests, or add `// eslint-disable` / `#pragma warning disable` to bypass quality gates without explicit approval;
 - add dependencies without checking whether they are necessary and maintained;
-- commit or push without explicit instruction;
+- run a state-changing git command without a direct order (see `coding-agent-rules.md`, Git operations);
 - modify secrets, production configuration, or CI credentials.

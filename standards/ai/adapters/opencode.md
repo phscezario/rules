@@ -1,6 +1,6 @@
 # Adapter — OpenCode
 
-`AGENTS.md` is the native entry point. OpenCode reads it directly, so no extra adapter file is required.
+`AGENTS.md` is the native entry point. OpenCode reads it directly, so no extra adapter file is required. `AGENTS.md` carries the rule that agents never run state-changing git commands without a direct order from the user.
 
 Detection markers used by the bootstrap scripts: `.opencode/`, `opencode.json`, or `opencode.jsonc`.
 

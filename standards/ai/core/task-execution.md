@@ -16,12 +16,13 @@ Default workflow for any coding agent working on a task.
 
 ## 3. Implement
 
-- Create a branch following `<prefix>/<KEY>-<short-title>` when working with git: `release/<KEY>-<short-title>` in simple flow (only `release/*` is a release branch) or `feat/`, `fix/`, `chore/`, `task/` in full Git Flow.
-- Make small, focused commits with a mandatory prefix (`feat:`, `fix:`, `chore:`, `version:`, `breaking:`; extended types allowed) and a `Refs: <KEY>` trailer.
-- Open the PR with the same prefix at the start of the title: `<type>(<scope>): <summary> (<KEY>)`.
+- Only when the user directly orders it (see `coding-agent-rules.md`, Git operations): create a branch following `<prefix>/<KEY>-<short-title>` when working with git: `release/<KEY>-<short-title>` in simple flow (only `release/*` is a release branch) or `feat/`, `fix/`, `chore/`, `task/` in full Git Flow.
+- When ordered to commit: make small, focused commits with a mandatory prefix (`feat:`, `fix:`, `chore:`, `version:`, `breaking:`; extended types allowed) and a `Refs: <KEY>` trailer.
+- When ordered to open a PR: use the same prefix at the start of the title: `<type>(<scope>): <summary> (<KEY>)`.
 - Follow the domain rules and code generation guidance.
 - Add/update tests alongside the code.
 - Update internal and external docs in the same change (`governance/principles/documentation.md`).
+- Without a direct order, leave every change uncommitted in the working tree for the user's review.
 
 ## 4. Validate
 
@@ -33,7 +34,7 @@ Default workflow for any coding agent working on a task.
 
 Report back with:
 
-- what changed and why;
+- what changed and why, and the files left uncommitted for review;
 - commands executed and their real results;
 - acceptance criteria status;
 - follow-ups, risks, or open questions.

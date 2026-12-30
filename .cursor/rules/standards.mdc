@@ -12,3 +12,4 @@ Follow `AGENTS.md` and the standards in `docs/standards/` (or the playbook folde
 - Write tests, run the quality gate, and report the commands actually executed.
 - Branch prefixes: `release/` (simple flow; only `release/*` is a release branch) or `feat/`, `fix/`, `chore/`, `task/` (full Git Flow).
 - Commits and PR titles start with `feat:`, `fix:`, `chore:`, `version:`, or `breaking:`; commits include `Refs: <TASK-KEY>`.
+- Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.

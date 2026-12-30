@@ -6,4 +6,4 @@
 - `standards.private/` — optional local/personal overrides;
 - `docs/architecture/` and ADRs — project-specific decisions.
 
-No extra adapter file is required.
+No extra adapter file is required. `AGENTS.md` carries the rule that agents never run state-changing git commands without a direct order from the user.

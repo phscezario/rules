@@ -473,6 +473,7 @@ This project follows the **Personal Engineering Standards** playbook (v{{VERSION
 6. Never assume business requirements - ask when the task is ambiguous.
 7. Run linters, formatters, and tests before declaring work done.
 8. Write everything in the repository in English: docs, code, tests, commits, and PRs. Avoid code comments; when one is needed, explain why.
+9. Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; the user reviews all code first. Read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 
 > AI is an engineering tool, not an authority over the project's architecture. Generated code must respect the rules, justify decisions, and validate results.
 
@@ -541,6 +542,7 @@ if ($Ai -contains 'claude') {
 - Follow `AGENTS.md` and the standards under `docs/standards/`.
 - Never claim a check passed without running it. Report the exact commands and results.
 - Ask before making architecture or requirement decisions.
+- Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 '@
     Write-ProjectFile -RelativePath 'CLAUDE.md' -Content ($claudeContent + "`n")
 }
@@ -554,6 +556,7 @@ Read and follow `AGENTS.md` before any change.
 Apply the standards under `docs/standards/` and `standards.private/` (if present).
 Run lint, format check, build, and tests; report the commands executed.
 Never assume business requirements.
+Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 '@
     Write-ProjectFile -RelativePath 'GEMINI.md' -Content ($geminiContent + "`n")
 }
@@ -567,6 +570,7 @@ Read `AGENTS.md` first, then the relevant standards under `docs/standards/`.
 - JS/TS: 2 spaces, semicolons always, single quotes (backticks for apostrophes/interpolation), braces everywhere, `else` on a new line - never `} else {`.
 - C#: 4 spaces, Allman braces, braces mandatory for control flow, arrow bodies (`=>`) on the next line.
 - Add or update tests for every behavior change and run the quality gate before finishing.
+- Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 '@
     Write-ProjectFile -RelativePath '.github/copilot-instructions.md' -Content ($copilotContent + "`n")
 }
@@ -584,6 +588,7 @@ Follow `AGENTS.md` and the standards under `docs/standards/`.
 - JS/TS: 2 spaces, semicolons always, single quotes (backticks for apostrophes/interpolation), braces everywhere, `else` on a new line.
 - C#: 4 spaces, Allman braces, braces mandatory, arrow bodies (`=>`) on the next line.
 - Write tests, run the quality gate, and report the commands actually executed.
+- Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 '@
     Write-ProjectFile -RelativePath '.cursor/rules/standards.mdc' -Content ($cursorContent + "`n")
 }
@@ -600,6 +605,7 @@ Tell your coding agent to incorporate these instructions into its own project se
 2. Follow the mandatory formatting, branch/commit/PR, task, testing, and quality rules.
 3. Reference the standards instead of duplicating them.
 4. Keep `../standards.private/` out of version control if present.
+5. Never run a git command that changes the repository, index, working tree, or remote (`commit`, `push`, `pull`, `fetch`, `merge`, `rebase`, `checkout`, `stash`, `reset`, ...) without a direct order from the user; read-only commands (`status`, `diff`, `log`, `show`, `blame`) are allowed.
 
 You can remove the `.ia/` folder after the agent incorporates the instructions.
 '@
